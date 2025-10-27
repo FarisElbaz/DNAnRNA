@@ -93,6 +93,101 @@
 | :--- | :--- |
 | **Project Title:** | DNA RNA Mutations Detection|
 | **Student:** | Faris ElBaz |
+| **Date:** | 2025-10-27 |
+| **Attendees:** | Mostafa Badr, Faris ElBaz |
+
+---
+
+### 1. Agenda
+*Brief points we planned to discuss.*
+
+1.  Review progress on last week's action items.
+2.  NotebookLm utilization for reserach and lit. review drafting.
+3.  Discuss the filtering techniques (per year and publication venue) for gathered research papers.
+4.  Identify the goals of the project (off-spring mutation will be a first priority).
+5.  Set goals and action items for the coming week.
+
+---
+
+### 2. Student's Progress This Week
+*Student's summary of work completed since the last meeting, tracked by deliverable.*
+
+* **Proposal & Thesis:**
+    * Researched papers on the topic and listed them in an excel sheet.
+* **Research Paper:**
+    * Researched papers on the topic and listed them in an excel sheet.
+* **Software Application:**
+    * Set up a github repo and add me as collaborator.
+
+---
+
+### 3. Discussion Points & Blockers
+*Key topics discussed, decisions made, and problems identified.*
+
+* **Discussion:**
+    * The columns we need to create for each paper in our reserach.
+    * How to use NotebookLM to help identify the best papers.
+    * Navigating the (course)[https://www.coursera.org/specializations/deep-learning-healthcare#courses], not studying it to it's entirety, but review it for potential leading keywords.
+* **Blockers:**
+    * Some papers are not open-access (I (Mostafa) will try to get them).
+
+---
+
+### 4. Action Items (Student)
+*Specific, achievable tasks for the student to complete by the next meeting.*
+
+* **Deliverable: Proposal & Thesis**
+    1.  Get the papers into the column format we agreed on.
+    2.  Download any papers that are open access, and upload them to NotebookLm.
+    3.  Start using NotebookLM to draft the Lit. review and ask meaningful question about the gaps and limitations in the papers we have.
+    4.  Join Google AI pro plan and share the Notebook on NotebooKLm with me.
+    5.  Upload the papers sheet you worked on dueing the meeting.
+* **Deliverable: Research Paper**
+    1.  Same as **Deliverable: Proposal & Thesis**
+* **Deliverable: Software Application**
+    1.  Use NotebookLm to know which datasets are used in (off-spring mutation and disease prediction).
+    2.  Propose up to 3 stacks to use to build our application (will choose 1 next meeting).
+
+---
+
+### 5. Action Items (Supervisor)
+*Tasks for me to complete to support the student.*
+
+1.  Create the meeting minutes and share it on the student's repo as an .MD file.
+2.  Review the papers sheet, try to add to them and download any missing research papers.
+3.  Search for a project repo for an example on our topic.
+
+---
+
+### 6. Goals for Next Meeting
+*The main objective(s) for the next session.*
+
+* **Primary Goal:** Deciding on the stack to use for implementation, evaluating the technical knowledge needed for model training of the project, and adding the rest of papers we have to NotebookLm.
+
+---
+
+### 7. Long-Term Milestone Check-in
+*Brief status update on the overall project plan.*
+
+* **Current Phase:** Knowledge Acquisition of the project.
+* **Status:** On track
+* **Next Major Milestone:** Deciding on the dataset and methodology to use.
+
+---
+
+**Date of Next Meeting:** [2025-11-3]
+
+---
+---
+---
+
+# Weekly Supervision Meeting Minutes TEMPLATE
+
+### Meeting Details
+| | |
+| :--- | :--- |
+| **Project Title:** | DNA RNA Mutations Detection|
+| **Student:** | Faris ElBaz |
 | **Date:** | [YYYY-MM-DD] |
 | **Attendees:** | Mostafa Badr, Faris ElBaz |
 
