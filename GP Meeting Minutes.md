@@ -258,6 +258,7 @@
     1. Same as **Deliverable: Proposal & Thesis**
 * **Deliverable: Software Application**
     1. Watch Nodejs introductory video.
+    2. Search for a javascript course online.
 
 ---
 
