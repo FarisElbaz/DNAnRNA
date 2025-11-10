@@ -284,13 +284,114 @@
 
 *Brief status update on the overall project plan.*
 
-* **Current Phase:** Literature review writing and methedology ideation
+* **Current Phase:** Literature review writing and methodology ideation
 * **Status:** On track
 * **Next Major Milestone:** e.g., Mid-term progress report (Due: YYYY-MM-DD)
 
 ---
 
 **Date of Next Meeting:** [2025-11-10]
+
+---
+---
+---
+
+## Weekly Supervision Meeting 4 Minutes
+
+### Meeting Details
+
+| | |
+| :--- | :--- |
+| **Project Title:** | DNA RNA Mutations Detection|
+| **Student:** | Faris ElBaz |
+| **Date:** | [2025-11-10] |
+| **Attendees:** | Mostafa Badr, Faris ElBaz |
+
+---
+
+### 1. Agenda
+
+*Brief points we planned to discuss.*
+
+1. Review progress on last week's action items.
+2. Review NotebookLm prompts and outputs.
+3. Discuss the process to generate literature review using NotebookLm.
+4. Discuss how to get a methodology using previous research and then NotebookLm.
+
+---
+
+### 2. Student's Progress This Week
+
+*Student's summary of work completed since the last meeting, tracked by deliverable.*
+
+* **Proposal & Thesis:**
+  * Limitations identified and if we can combine multiple datasets for the project.
+* **Research Paper:**
+  * Same as **Deliverable: Proposal & Thesis**
+* **Software Application:**
+  * A part of the JavaScript course we proposed was done, the rest will also be done before next Meeting.
+
+---
+
+### 3. Discussion Points & Blockers
+
+*Key topics discussed, decisions made, and problems identified.*
+
+* **Discussion:**
+  * How to use NotebookLm to write a complete literature review.
+  * How to build a methodology.
+* **Blockers:**
+  * A recent research paper has a new methodology, but none have cited it.
+
+---
+
+### 4. Action Items (Student)
+
+*Specific, achievable tasks for the student to complete by the next meeting.*
+
+* **Deliverable: Proposal & Thesis**
+    1. Split your literature review into sections based on literature review of previous papers.
+    2. For each section, write a prompt for NotebookLm to write a complete section of the literature review.
+    3. Gather the sections and write the complete literature review with citations.
+    4. Read and refine the literature review and share it with me.
+    5. Write a sample of what we will be doing in the methodology.
+* **Deliverable: Research Paper**
+    1. Set an overleaf project with IEEE template of a conference paper and share it with me.
+* **Deliverable: Software Application**
+    1. Finish the rest of the JavaScript course.
+    2. Decide which NodeJs course to take.
+
+---
+
+### 5. Action Items (Supervisor)
+
+*Tasks for me to complete to support the student.*
+
+1. Create the meeting minutes and share it on the student's repo as an .MD file.
+2. Review the notes created in the shared notebook on NotebookLm.
+3. Propose a methodology for the project.
+
+---
+
+### 6. Goals for Next Meeting
+
+*The main objective(s) for the next session.*
+
+* **Primary Goal:** Create a roadmap for learning ML and DL.
+
+---
+
+### 7. Long-Term Milestone Check-in
+
+*Brief status update on the overall project plan.*
+
+* **Current Phase:** Literature review writing and methodology ideation
+* **Status:** On track
+* **Next Major Milestone:** e.g., Mid-term progress report (Due: 2025-12-8)
+
+---
+
+**Date of Next Meeting:** [2025-11-17]
 
 ---
 ---
