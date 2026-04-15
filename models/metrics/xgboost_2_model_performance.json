@@ -1,0 +1,56 @@
+[
+  {
+    "timestamp": "2026-04-02 00:33:48",
+    "macro_f1": 0.4614515494280889,
+    "target_idx": 30,
+    "loaded_from_cache": false
+  },
+  {
+    "timestamp": "2026-04-02 09:20:38",
+    "macro_f1": 0.4614515494280889,
+    "target_idx": 30,
+    "loaded_from_cache": true
+  },
+  {
+    "timestamp": "2026-04-03 12:49:30",
+    "macro_f1": 0.4614515494280889,
+    "target_idx": 30,
+    "loaded_from_cache": true
+  },
+  {
+    "timestamp": "2026-04-03 14:28:52",
+    "macro_f1": 0.4614515494280889,
+    "target_idx": 30,
+    "loaded_from_cache": true
+  },
+  {
+    "timestamp": "2026-04-07 15:47:07",
+    "macro_f1": 0.4614515494280889,
+    "target_idx": 30,
+    "loaded_from_cache": true
+  },
+  {
+    "timestamp": "2026-04-07 15:56:23",
+    "macro_f1": 0.4614515494280889,
+    "target_idx": 30,
+    "loaded_from_cache": true
+  },
+  {
+    "timestamp": "2026-04-07 16:24:30",
+    "macro_f1": 0.4614515494280889,
+    "target_idx": 30,
+    "loaded_from_cache": true
+  },
+  {
+    "timestamp": "2026-04-07 16:36:09",
+    "macro_f1": 0.4614515494280889,
+    "target_idx": 30,
+    "loaded_from_cache": true
+  },
+  {
+    "timestamp": "2026-04-07 16:51:37",
+    "macro_f1": 0.4614515494280889,
+    "target_idx": 30,
+    "loaded_from_cache": true
+  }
+]

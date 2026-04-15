@@ -1,0 +1,23 @@
+unused_files_archive/
+# Node
+webapp/node_modules/
+webapp/dist/
+node_modules/
+.npm/
+
+# Datasets & Models
+Dataset/
+models/*.pkl
+models/cache/
+models/cache/chr21_fixed_split_v1.npz
+
+# VSCode/Python
+__pycache__/
+.ipynb_checkpoints/
+*.vcf
+*.vcf.gz
+*.tbi
+*.tsv
+*.parquet
+*.txt
+
