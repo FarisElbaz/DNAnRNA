@@ -1,0 +1,34 @@
+[
+  {
+    "timestamp": "2026-04-20 22:45:00",
+    "model": "transformer_retrained_augmented",
+    "test_set": "chr22_bed_biallelic",
+    "n_training_samples": 633,
+    "training_loss_history": [
+      0.1412,
+      0.1405
+    ],
+    "macro_f1": 0.801,
+    "accuracy": 0.982,
+    "classification_report": {
+      "Class 0": {
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1-score": 0.99,
+        "support": 879976
+      },
+      "Class 1": {
+        "precision": 0.58,
+        "recall": 0.84,
+        "f1-score": 0.69,
+        "support": 28924
+      },
+      "Class 2": {
+        "precision": 0.69,
+        "recall": 0.77,
+        "f1-score": 0.73,
+        "support": 8164
+      }
+    }
+  }
+]

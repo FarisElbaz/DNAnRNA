@@ -7,9 +7,10 @@ node_modules/
 
 # Datasets & Models
 Dataset/
+data/
 models/*.pkl
 models/cache/
-models/cache/chr21_fixed_split_v1.npz
+models/cache/*.npz
 
 # VSCode/Python
 __pycache__/
@@ -20,4 +21,8 @@ __pycache__/
 *.tsv
 *.parquet
 *.txt
+*.bed
+*.bim
+*.fam
+*.log
 
