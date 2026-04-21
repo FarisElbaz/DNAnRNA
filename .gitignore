@@ -24,6 +24,10 @@ data/processed/
 *.bim
 *.fam
 
+# Large ML Cache files
+models/cache/
+*.npz
+
 # IDEs
 .idea/
 .vscode/
