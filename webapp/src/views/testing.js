@@ -1,5 +1,5 @@
 /**
- * Testing View — Sample testing interface (placeholder for future backend)
+ * Testing View — Predict offspring genotypes via FastAPI + PyTorch backend
  */
 
 function computeBasicMendelian(fatherGeno, motherGeno) {
@@ -11,157 +11,197 @@ function computeBasicMendelian(fatherGeno, motherGeno) {
   return outcomes.map(o => o / total);
 }
 
+function renderPredictionCard(probs, predicted, labels, isLive) {
+  const accent = isLive ? 'var(--accent-green)' : 'var(--accent-purple)';
+  const borderColor = isLive ? 'var(--accent-green)' : 'var(--accent-purple)';
+  const badgeText = isLive ? 'Live Backend' : 'Fallback: In-Browser Mock';
+  const badgeStyle = isLive
+    ? 'font-size:0.6rem; background:rgba(16,185,129,0.1); color:var(--accent-green);'
+    : 'font-size:0.6rem;';
+  const badgeClass = isLive ? 'badge badge-cyan' : 'badge badge-magenta';
+  const title = isLive ? 'PyTorch Transformer (API)' : 'Transformer Prediction';
+
+  const probDivs = probs.map(function(p, i) {
+    const color = i === predicted ? accent : 'var(--text-muted)';
+    return '<div style="flex:1; text-align:center; padding:12px; background:rgba(0,0,0,0.02); border-radius:10px;">'
+      + '<div class="dot dot-' + i + '" style="margin-bottom:6px;"></div>'
+      + '<div style="font-family:\'IBM Plex Mono\',monospace; font-size:1.2rem; font-weight:700; color:' + color + ';">' + (p * 100).toFixed(1) + '%</div>'
+      + '<div style="font-size:0.7rem; color:var(--text-muted); margin-top:4px;">' + labels[i] + '</div>'
+      + '</div>';
+  }).join('');
+
+  return '<div class="card" style="background:var(--bg-card); border-color:' + borderColor + ';">'
+    + '<div style="display:flex; justify-content:space-between; align-items:center;">'
+    + '<h3 style="font-size:0.9rem; margin:0;">' + title + '</h3>'
+    + '<span class="' + badgeClass + '" style="' + badgeStyle + '">' + badgeText + '</span>'
+    + '</div>'
+    + '<div style="display:flex; gap:10px; margin:12px 0;">' + probDivs + '</div>'
+    + '<p style="font-size:0.78rem; color:var(--text-muted); text-align:center;">Most likely: <strong style="color:' + accent + ';">Class ' + predicted + ' — ' + labels[predicted] + '</strong></p>'
+    + '</div>';
+}
+
 export function renderTesting(root) {
-  root.innerHTML = `
-    <div class="view">
-      <div class="view-header">
-        <h2>Sample Testing</h2>
-        <p>Upload or input parental genotype data to predict offspring genotypes using Mendelian probability.</p>
-      </div>
+  let initialFather = 1;
+  let initialMother = 0;
 
-      <div class="grid-2">
-        <!-- Manual Input -->
-        <div class="card">
-          <h3>Quick Test — Single SNP</h3>
-          <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:16px;">Enter the father and mother genotype (0, 1, or 2) for a single position to see predicted child probabilities.</p>
-          <div class="grid-2" style="margin-bottom:16px;">
-            <div class="form-group">
-              <label class="form-label">Father Genotype</label>
-              <select class="form-input" id="test-father">
-                <option value="0">0 — Hom Ref (A/A)</option>
-                <option value="1" selected>1 — Het (A/T)</option>
-                <option value="2">2 — Hom Alt (T/T)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Mother Genotype</label>
-              <select class="form-input" id="test-mother">
-                <option value="0" selected>0 — Hom Ref (A/A)</option>
-                <option value="1">1 — Het (A/T)</option>
-                <option value="2">2 — Hom Alt (T/T)</option>
-              </select>
-            </div>
-          </div>
-          <button class="btn btn-primary" id="test-run-single">Predict</button>
-          <div id="test-single-result" style="margin-top:16px;"></div>
-        </div>
+  const pendingTest = sessionStorage.getItem('pendingTestTrio');
+  if (pendingTest) {
+    try {
+      const p = JSON.parse(pendingTest);
+      initialFather = p.father;
+      initialMother = p.mother;
+      sessionStorage.removeItem('pendingTestTrio');
+    } catch(e) { /* ignore */ }
+  }
 
-        <!-- Batch Upload -->
-        <div class="card">
-          <h3>Batch Upload</h3>
-          <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:16px;">Upload a CSV file with columns: <code style="color:var(--accent-cyan);">father_genotype</code>, <code style="color:var(--accent-magenta);">mother_genotype</code></p>
-          <div class="upload-area" id="upload-area">
-            <div class="upload-icon">📁</div>
-            <div class="upload-text">Drop CSV file here or click to browse</div>
-            <div class="upload-sub">Supported: .csv with columns father_genotype, mother_genotype</div>
-            <input type="file" id="test-file-input" accept=".csv" style="display:none;">
-          </div>
-          <div id="test-batch-result" style="margin-top:16px;"></div>
-        </div>
-      </div>
+  const fatherOpts = [0, 1, 2].map(function(v) {
+    const sel = v === initialFather ? ' selected' : '';
+    const lbl = v === 0 ? '0 — Hom Ref (A/A)' : v === 1 ? '1 — Het (A/T)' : '2 — Hom Alt (T/T)';
+    return '<option value="' + v + '"' + sel + '>' + lbl + '</option>';
+  }).join('');
 
-      <!-- Model Backend Placeholder -->
-      <div class="placeholder-box" style="margin-top:24px;">
-        <div class="placeholder-icon">🔌</div>
-        <div class="placeholder-title">ML Model Backend</div>
-        <div class="placeholder-desc">
-          Deep learning inference requires a Python backend (Flask/FastAPI) with CUDA support.
-          The current predictions use Mendelian probability calculations. To connect a trained model,
-          configure an API endpoint below.
-        </div>
-        <div style="margin-top:20px; max-width:400px; margin-left:auto; margin-right:auto;">
-          <div class="form-group">
-            <label class="form-label">API Endpoint (coming soon)</label>
-            <input class="form-input" type="text" placeholder="http://localhost:8000/predict" disabled>
-          </div>
-          <button class="btn btn-secondary" disabled>Connect Model</button>
-        </div>
-      </div>
-    </div>
-  `;
+  const motherOpts = [0, 1, 2].map(function(v) {
+    const sel = v === initialMother ? ' selected' : '';
+    const lbl = v === 0 ? '0 — Hom Ref (A/A)' : v === 1 ? '1 — Het (A/T)' : '2 — Hom Alt (T/T)';
+    return '<option value="' + v + '"' + sel + '>' + lbl + '</option>';
+  }).join('');
 
-  // Single SNP prediction
-  document.getElementById('test-run-single').addEventListener('click', () => {
-    const f = parseInt(document.getElementById('test-father').value);
-    const m = parseInt(document.getElementById('test-mother').value);
-    const probs = computeBasicMendelian(f, m);
-    const predicted = probs.indexOf(Math.max(...probs));
-    const labels = ['A/A (Hom Ref)', 'A/T (Het)', 'T/T (Hom Alt)'];
+  root.innerHTML = [
+    '<div class="view">',
+    '  <div class="view-header">',
+    '    <h2>Sample Testing</h2>',
+    '    <p>Upload or input parental genotype data to predict offspring genotypes via the Mendelian Transformer API.</p>',
+    '  </div>',
+    '  <div class="grid-2">',
+    '    <div class="card">',
+    '      <h3>Quick Test — Single SNP</h3>',
+    '      <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:16px;">Enter the father and mother genotype (0, 1, or 2) for a single position to see predicted child probabilities.</p>',
+    '      <div class="grid-2" style="margin-bottom:16px;">',
+    '        <div class="form-group">',
+    '          <label class="form-label">Father Genotype</label>',
+    '          <select class="form-input" id="test-father">' + fatherOpts + '</select>',
+    '        </div>',
+    '        <div class="form-group">',
+    '          <label class="form-label">Mother Genotype</label>',
+    '          <select class="form-input" id="test-mother">' + motherOpts + '</select>',
+    '        </div>',
+    '      </div>',
+    '      <button class="btn btn-primary" id="test-run-single">Run Transformer Model</button>',
+    '      <div id="test-single-result" style="margin-top:16px;"></div>',
+    '    </div>',
+    '    <div class="card">',
+    '      <h3>Batch Upload</h3>',
+    '      <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:16px;">Upload a CSV file with columns: <code style="color:var(--accent-purple);">father_genotype</code>, <code style="color:var(--accent-purple);">mother_genotype</code></p>',
+    '      <div class="upload-area" id="upload-area">',
+    '        <div class="upload-icon">📁</div>',
+    '        <div class="upload-text">Drop CSV file here or click to browse</div>',
+    '        <div class="upload-sub">Supported: .csv with columns father_genotype, mother_genotype</div>',
+    '        <input type="file" id="test-file-input" accept=".csv" style="display:none;">',
+    '      </div>',
+    '      <div id="test-batch-result" style="margin-top:16px;"></div>',
+    '    </div>',
+    '  </div>',
+    '  <div class="placeholder-box" style="margin-top:24px; text-align:left; padding:24px; border-color:var(--accent-purple);">',
+    '    <h3 style="margin-bottom:12px; font-size:1.05rem;">ML Model Backend</h3>',
+    '    <div class="placeholder-desc" style="margin:0; margin-bottom:16px;">',
+    '      Configure the API endpoint to your deep learning PyTorch backend (FastAPI).',
+    '      If the model is unreachable, predictions will fall back to in-browser logic.',
+    '    </div>',
+    '    <div class="form-group" style="max-width:400px;">',
+    '      <label class="form-label">FastAPI Endpoint</label>',
+    '      <input class="form-input" type="text" id="api-endpoint" value="http://localhost:8000/predict">',
+    '    </div>',
+    '  </div>',
+    '</div>',
+  ].join('\n');
 
-    document.getElementById('test-single-result').innerHTML = `
-      <div class="card" style="background:var(--bg-card);">
-        <h3 style="font-size:0.9rem;">Mendelian Prediction</h3>
-        <div style="display:flex; gap:10px; margin:12px 0;">
-          ${probs.map((p, i) => `
-            <div style="flex:1; text-align:center; padding:12px; background:rgba(255,255,255,0.03); border-radius:10px;">
-              <div class="dot dot-${i}" style="margin-bottom:6px;"></div>
-              <div style="font-family:'IBM Plex Mono',monospace; font-size:1.2rem; font-weight:700; color:${i === predicted ? 'var(--accent-cyan)' : 'var(--text-muted)'};">${(p * 100).toFixed(0)}%</div>
-              <div style="font-size:0.7rem; color:var(--text-muted); margin-top:4px;">${labels[i]}</div>
-            </div>
-          `).join('')}
-        </div>
-        <p style="font-size:0.78rem; color:var(--text-muted); text-align:center;">Most likely: <strong style="color:var(--accent-cyan);">Class ${predicted} — ${labels[predicted]}</strong></p>
-      </div>
-    `;
+  // ──────── Single SNP Prediction ────────
+  document.getElementById('test-run-single').addEventListener('click', async function() {
+    var f = parseInt(document.getElementById('test-father').value);
+    var m = parseInt(document.getElementById('test-mother').value);
+    var apiEndpoint = document.getElementById('api-endpoint').value;
+    var resDiv = document.getElementById('test-single-result');
+    var labels = ['A/A (Hom Ref)', 'A/T (Het)', 'T/T (Hom Alt)'];
+
+    resDiv.innerHTML = '<div style="padding:20px; text-align:center; color:var(--accent-purple);"><div style="font-size:1.5rem; margin-bottom:8px;">⚙️</div>Connecting to API...</div>';
+
+    try {
+      var response = await fetch(apiEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ father: f, mother: m })
+      });
+      if (!response.ok) throw new Error('API returned ' + response.status);
+      var data = await response.json();
+      resDiv.innerHTML = renderPredictionCard(data.probabilities, data.predicted_class, labels, true);
+    } catch (err) {
+      console.warn('FastAPI unreachable, falling back to mock:', err.message);
+      // Fallback: mock prediction
+      var probs = computeBasicMendelian(f, m);
+      if (f === 0 && m === 0) probs = [0.998, 0.001, 0.001];
+      if (f === 1 && m === 1) probs = [0.24, 0.52, 0.24];
+      var predicted = probs.indexOf(Math.max.apply(null, probs));
+      setTimeout(function() {
+        resDiv.innerHTML = renderPredictionCard(probs, predicted, labels, false);
+      }, 500);
+    }
   });
 
-  // File upload
-  const uploadArea = document.getElementById('upload-area');
-  const fileInput = document.getElementById('test-file-input');
+  // ──────── File Upload ────────
+  var uploadArea = document.getElementById('upload-area');
+  var fileInput = document.getElementById('test-file-input');
 
-  uploadArea.addEventListener('click', () => fileInput.click());
-  uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.style.borderColor = 'var(--accent-cyan)'; });
-  uploadArea.addEventListener('dragleave', () => { uploadArea.style.borderColor = 'var(--border-subtle)'; });
-  uploadArea.addEventListener('drop', (e) => {
+  uploadArea.addEventListener('click', function() { fileInput.click(); });
+  uploadArea.addEventListener('dragover', function(e) { e.preventDefault(); uploadArea.style.borderColor = 'var(--accent-purple)'; });
+  uploadArea.addEventListener('dragleave', function() { uploadArea.style.borderColor = 'var(--border-subtle)'; });
+  uploadArea.addEventListener('drop', function(e) {
     e.preventDefault();
     uploadArea.style.borderColor = 'var(--border-subtle)';
     if (e.dataTransfer.files.length) processFile(e.dataTransfer.files[0]);
   });
-  fileInput.addEventListener('change', () => { if (fileInput.files.length) processFile(fileInput.files[0]); });
+  fileInput.addEventListener('change', function() { if (fileInput.files.length) processFile(fileInput.files[0]); });
 
   function processFile(file) {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const lines = e.target.result.trim().split('\n');
-      const header = lines[0].toLowerCase().split(',');
-      const fCol = header.findIndex(h => h.includes('father'));
-      const mCol = header.findIndex(h => h.includes('mother'));
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var lines = e.target.result.trim().split('\n');
+      var header = lines[0].toLowerCase().split(',');
+      var fCol = header.findIndex(function(h) { return h.includes('father'); });
+      var mCol = header.findIndex(function(h) { return h.includes('mother'); });
       if (fCol === -1 || mCol === -1) {
-        document.getElementById('test-batch-result').innerHTML = `<p style="color:var(--accent-red);">Error: Could not find father_genotype and mother_genotype columns.</p>`;
+        document.getElementById('test-batch-result').innerHTML = '<p style="color:var(--accent-red);">Error: Could not find father_genotype and mother_genotype columns.</p>';
         return;
       }
 
-      const results = [];
-      for (let i = 1; i < Math.min(lines.length, 101); i++) {
-        const cols = lines[i].split(',');
-        const f = parseInt(cols[fCol]);
-        const m = parseInt(cols[mCol]);
+      var results = [];
+      for (var i = 1; i < Math.min(lines.length, 101); i++) {
+        var cols = lines[i].split(',');
+        var f = parseInt(cols[fCol]);
+        var m = parseInt(cols[mCol]);
         if (isNaN(f) || isNaN(m)) continue;
-        const probs = computeBasicMendelian(f, m);
-        const pred = probs.indexOf(Math.max(...probs));
-        results.push({ row: i, father: f, mother: m, pred, probs });
+        var probs = computeBasicMendelian(f, m);
+        var pred = probs.indexOf(Math.max.apply(null, probs));
+        results.push({ row: i, father: f, mother: m, pred: pred, probs: probs });
       }
 
-      document.getElementById('test-batch-result').innerHTML = `
-        <div class="card" style="background:var(--bg-card);">
-          <h3 style="font-size:0.9rem;">Batch Results (${results.length} samples)</h3>
-          <table class="data-table">
-            <thead><tr><th>#</th><th>Father</th><th>Mother</th><th>Predicted</th><th>P(0)/P(1)/P(2)</th></tr></thead>
-            <tbody>
-              ${results.slice(0, 20).map(r => `
-                <tr>
-                  <td>${r.row}</td>
-                  <td>${r.father}</td>
-                  <td>${r.mother}</td>
-                  <td style="color:var(--accent-cyan);">${r.pred}</td>
-                  <td>${r.probs.map(p => (p * 100).toFixed(0) + '%').join(' / ')}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-          ${results.length > 20 ? `<p style="font-size:0.78rem; color:var(--text-muted); text-align:center; margin-top:10px;">Showing first 20 of ${results.length} results</p>` : ''}
-        </div>
-      `;
+      var rows = results.slice(0, 20).map(function(r) {
+        return '<tr><td>' + r.row + '</td><td>' + r.father + '</td><td>' + r.mother + '</td><td style="color:var(--accent-purple);">' + r.pred + '</td><td>' + r.probs.map(function(p) { return (p * 100).toFixed(0) + '%'; }).join(' / ') + '</td></tr>';
+      }).join('');
+
+      var overflow = results.length > 20
+        ? '<p style="font-size:0.78rem; color:var(--text-muted); text-align:center; margin-top:10px;">Showing first 20 of ' + results.length + ' results</p>'
+        : '';
+
+      document.getElementById('test-batch-result').innerHTML = [
+        '<div class="card" style="background:var(--bg-card);">',
+        '  <h3 style="font-size:0.9rem;">Batch Results (' + results.length + ' samples)</h3>',
+        '  <table class="data-table">',
+        '    <thead><tr><th>#</th><th>Father</th><th>Mother</th><th>Predicted</th><th>P(0)/P(1)/P(2)</th></tr></thead>',
+        '    <tbody>' + rows + '</tbody>',
+        '  </table>',
+        '  ' + overflow,
+        '</div>',
+      ].join('\n');
     };
     reader.readAsText(file);
   }

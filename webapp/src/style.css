@@ -5,37 +5,40 @@
 
 /* --- Design Tokens --- */
 :root {
-  --bg-base: #06060e;
-  --bg-surface: #0c0c1a;
-  --bg-card: #111128;
-  --bg-card-hover: #16163a;
-  --bg-elevated: #1a1a40;
-  --bg-input: #0e0e22;
+  /* Light/clean editorial surfaces */
+  --bg-base: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8FAFC;
+  --bg-elevated: #FFFFFF;
+  --bg-input: #F1F5F9;
 
-  --text-primary: #eaeaf4;
-  --text-secondary: #9090b8;
-  --text-muted: #5c5c8a;
-  --text-inverse: #06060e;
+  /* Zinc/Slate Palette for Typography */
+  --text-primary: #09090B;
+  --text-secondary: #18181B;
+  --text-muted: #52525B;
+  --text-inverse: #FFFFFF;
 
-  --accent-cyan: #00f0d0;
-  --accent-magenta: #f72585;
-  --accent-purple: #9b5de5;
-  --accent-gold: #ffd166;
-  --accent-blue: #4cc9f0;
-  --accent-orange: #ff6b35;
-  --accent-green: #06d6a0;
-  --accent-red: #ef476f;
+  /* Hero & Accent Colors */
+  --accent-purple: #A855F7; /* Deep Lavender/Purple */
+  --accent-cyan: #A855F7; /* Re-mapped old cyan to Purple to keep UI coherent quickly */
+  --accent-magenta: #9333EA;
+  --accent-gold: #EAB308;
+  --accent-blue: #3B82F6;
+  --accent-orange: #F97316;
+  --accent-green: #10B981; /* Emerald */
+  --accent-red: #EF4444;
 
-  --gradient-brand: linear-gradient(135deg, #00f0d0 0%, #9b5de5 50%, #f72585 100%);
-  --gradient-card: linear-gradient(145deg, rgba(17,17,40,0.85), rgba(12,12,26,0.6));
-  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  --gradient-brand: linear-gradient(135deg, #A855F7 0%, #9333EA 50%, #7E22CE 100%);
+  --gradient-card: linear-gradient(145deg, #FFFFFF, #F8FAFC);
+  --gradient-glass: linear-gradient(135deg, rgba(0,0,0,0.01), rgba(0,0,0,0.04));
 
-  --border-subtle: rgba(255,255,255,0.05);
-  --border-active: rgba(0,240,208,0.25);
+  --border-subtle: #E2E8F0;
+  --border-active: rgba(168, 85, 247, 0.4);
 
-  --shadow-card: 0 4px 32px rgba(0,0,0,0.4);
-  --shadow-glow-cyan: 0 0 24px rgba(0,240,208,0.12);
-  --shadow-glow-magenta: 0 0 24px rgba(247,37,133,0.12);
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.06);
+  --shadow-glow-cyan: 0 0 24px rgba(168, 85, 247, 0.15); /* Mapped to purple glow */
+  --shadow-glow-magenta: 0 0 24px rgba(147, 51, 234, 0.15);
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -760,3 +763,23 @@ input, select, textarea { font-family: inherit; }
   .comp-item { flex-direction: column; gap: 4px; }
   .comp-name { width: auto; text-align: left; }
 }
+
+/* --- Mamba Visual --- */
+.mamba-visual-container { background: var(--bg-surface); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+.mamba-track { position: relative; height: 32px; background: var(--border-subtle); border-radius: var(--radius-full); overflow: hidden; display: flex; align-items: center; }
+.mamba-track-reverse { justify-content: flex-end; }
+.mamba-scan-forward { position: absolute; left: -100px; width: 100px; height: 100%; background: linear-gradient(90deg, transparent, var(--accent-green)); animation: scanForward 2.5s infinite linear; }
+.mamba-scan-backward { position: absolute; right: -100px; width: 100px; height: 100%; background: linear-gradient(-90deg, transparent, var(--accent-purple)); animation: scanBackward 2.5s infinite linear; }
+
+@keyframes scanForward { 0% { left: -100px; } 100% { left: 100%; } }
+@keyframes scanBackward { 0% { right: -100px; } 100% { right: 100%; } }
+
+/* --- Transformer Visual --- */
+.transformer-visual-container { position: relative; padding: 20px; background: var(--bg-surface); border-radius: var(--radius-md); border: 1px solid var(--border-subtle); overflow: hidden; }
+.transformer-sequence { display: flex; justify-content: space-between; align-items: center; margin-top: 80px; position: relative; z-index: 2; padding: 0 5%; }
+.seq-dot { width: 12px; height: 12px; background: var(--text-muted); border-radius: 50%; box-shadow: 0 0 8px rgba(0,0,0,0.1); }
+.center-dot { width: 18px; height: 18px; background: var(--accent-purple); box-shadow: 0 0 16px var(--accent-purple); }
+.attention-arcs { position: absolute; top: 0; left: 0; width: 100%; height: 100px; z-index: 1; pointer-events: none; }
+.arc-anim { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: drawArc 3s infinite alternate ease-in-out; }
+
+@keyframes drawArc { 0% { stroke-dashoffset: 1000; opacity: 0; } 50% { opacity: 0.8; } 100% { stroke-dashoffset: 0; opacity: 0.4; } }

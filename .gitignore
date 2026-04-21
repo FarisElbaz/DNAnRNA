@@ -1,28 +1,30 @@
-unused_files_archive/
-# Node
-webapp/node_modules/
-webapp/dist/
-node_modules/
-.npm/
-
-# Datasets & Models
-Dataset/
-data/
-models/*.pkl
-models/cache/
-models/cache/*.npz
-
-# VSCode/Python
+# Python caches
 __pycache__/
-.ipynb_checkpoints/
+*.py[cod]
+*$py.class
+
+# PyTorch checkpoints (optional - if your pkl is over 100MB you might need Git LFS. The typical limit is 100MB on GitHub)
+# (Your transformer is only ~68MB so it is safe to upload, but large XGBoost models over 100MB should be ignored like this):
+# models/checkpoints/xgboost_*.pkl
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Datasets (Do NOT upload gigabytes of VCF/BED files to GitHub or Render!)
+data/raw/
+data/processed/
 *.vcf
-*.vcf.gz
-*.tbi
-*.tsv
-*.parquet
-*.txt
 *.bed
 *.bim
 *.fam
-*.log
 
+# IDEs
+.idea/
+.vscode/
+.ipynb_checkpoints/

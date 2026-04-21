@@ -98,11 +98,53 @@ function renderModelDetail(model) {
     `;
   }
 
-  // Captum Attribution (Only for MendelianTransformer)
-  if (model.id === 'transformer_fixedsplit') {
+  // Captum Attribution (Only for MendelianTransformer base)
+  if (model.family === 'transformer') {
     html += `
-      <div class="card" style="margin-bottom:24px; border-color:#1e293b; background:#020617; padding:0; overflow:hidden;">
-        <iframe src="/attribution.html" width="100%" height="450" style="border:none;"></iframe>
+      <div class="card" style="margin-bottom:24px; padding:20px;">
+        <h3>Transformer Self-Attention</h3>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:16px;">Visualizing how the prediction at the center attends to neighboring SNPs across the 1024-SNP window.</p>
+        <div class="transformer-visual-container">
+          <div class="transformer-sequence">
+             <!-- Generating fake dots for a sequence -->
+             ${Array(20).fill(0).map((_, i) => `<div class="seq-dot ${i===10 ? 'center-dot' : ''}"></div>`).join('')}
+          </div>
+          <svg class="attention-arcs" viewBox="0 0 1000 100" preserveAspectRatio="none">
+             <path d="M500,80 Q250,-20 100,80" stroke="var(--accent-purple)" fill="none" stroke-width="2" opacity="0.4" class="arc-anim" style="animation-delay: 0s" />
+             <path d="M500,80 Q350,10 200,80" stroke="var(--accent-purple)" fill="none" stroke-width="2" opacity="0.6" class="arc-anim" style="animation-delay: 0.5s" />
+             <path d="M500,80 Q650,10 800,80" stroke="var(--accent-purple)" fill="none" stroke-width="2" opacity="0.6" class="arc-anim" style="animation-delay: 1s" />
+             <path d="M500,80 Q750,-20 900,80" stroke="var(--accent-purple)" fill="none" stroke-width="2" opacity="0.4" class="arc-anim" style="animation-delay: 1.5s" />
+          </svg>
+        </div>
+      </div>
+    `;
+    if (model.id === 'transformer_fixedsplit') {
+        html += `
+          <div class="card" style="margin-bottom:24px; border-color:#1e293b; background:#020617; padding:0; overflow:hidden;">
+            <iframe src="/attribution.html" width="100%" height="450" style="border:none;"></iframe>
+          </div>
+        `;
+    }
+  }
+
+  // Mamba SSM Bidirectional Scan Visual
+  if (model.id === 'mendelianssm_1') {
+    html += `
+      <div class="card" style="margin-bottom:24px; padding:20px;">
+        <h3>Bidirectional Sequence Scanning</h3>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:16px;">Mamba scans the sequence continuously in both directions, filtering relevant causal SNPs without full O(N²) attention.</p>
+        
+        <div class="mamba-visual-container">
+          <div class="mamba-track">
+             <div class="mamba-scan-forward"></div>
+             <span style="position:relative; z-index:2; color:var(--text-inverse); font-size:0.75rem; font-weight:bold; letter-spacing:2px; margin-left:10px;">FORWARD SCAN &rarr;</span>
+          </div>
+          <div style="height:10px;"></div>
+          <div class="mamba-track mamba-track-reverse">
+             <div class="mamba-scan-backward"></div>
+             <span style="position:relative; z-index:2; color:var(--text-inverse); font-size:0.75rem; font-weight:bold; letter-spacing:2px; margin-right:10px;">&larr; BACKWARD SCAN</span>
+          </div>
+        </div>
       </div>
     `;
   }

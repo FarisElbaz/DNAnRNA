@@ -4,9 +4,9 @@
  */
 
 const SCHEMES = {
-  neon: { father: ['#00f0d0','#4cc9f0'], mother: ['#f72585','#b5179e'], bond: '#ffd166', particle: '#9b5de5', glow: 0.7 },
+  emerald: { father: ['#10b981','#34d399'], mother: ['#059669','#047857'], bond: '#6ee7b7', particle: '#a7f3d0', glow: 0.8 },
+  neon: { father: ['#A855F7','#C084FC'], mother: ['#9333EA','#7E22CE'], bond: '#D8B4FE', particle: '#E9D5FF', glow: 0.7 },
   sunset: { father: ['#ff6b6b','#ee5a24'], mother: ['#686de0','#4834d4'], bond: '#f9ca24', particle: '#ff9f43', glow: 0.5 },
-  aurora: { father: ['#22a6b3','#7ed6df'], mother: ['#be2edd','#e056fd'], bond: '#f6e58d', particle: '#badc58', glow: 0.8 },
   cyber: { father: ['#0abde3','#48dbfb'], mother: ['#ff9ff3','#f368e0'], bond: '#feca57', particle: '#54a0ff', glow: 0.9 },
 };
 
@@ -17,7 +17,7 @@ export class DNAAnimation {
     this.running = true;
     this.time = 0;
     this.speed = 1;
-    this.scheme = 'neon';
+    this.scheme = 'emerald';
     this.particles = [];
     this.mouseX = -1;
     this.mouseY = -1;
@@ -157,10 +157,10 @@ export class DNAAnimation {
       const colors = item.type === 'father' ? s.father : s.mother;
       const p = pts[item.idx];
       const depthScale = (p.z + 1) / 2; // 0 to 1
-      if (depthScale < 0.2) continue;
+      if (depthScale < 0.1) continue; // cull more heavily at back
 
-      const radius = 2.5 + depthScale * 4;
-      const opacity = 0.3 + depthScale * 0.7;
+      const radius = 2.0 + depthScale * 5; // greater variance in radius
+      const opacity = 0.2 + depthScale * 0.8; // darker in the back
 
       // Mouse hover highlight
       let highlight = false;

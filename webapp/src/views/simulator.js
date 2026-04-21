@@ -6,8 +6,18 @@ import { DNAAnimation } from '../dna-animation.js';
 const ALLELES = ['A', 'T'];
 
 function getGenotype(allele1, allele2) {
-  if (allele1 === allele2) return allele1 === 'A' ? { label: 'A/A', cls: 0 } : { label: 'T/T', cls: 2 };
+  // Always sort to A/A, A/T, T/T
+  const a = [allele1, allele2].sort().join('/');
+  if (a === 'A/A') return { label: 'A/A', cls: 0 };
+  if (a === 'T/T') return { label: 'T/T', cls: 2 };
   return { label: 'A/T', cls: 1 };
+}
+
+function inSilicoTransmission(parentCls) {
+  // Deterministic in-silico meiosis transmission
+  if (parentCls === 0) return 0; // AA -> passes A (0)
+  if (parentCls === 2) return 1; // TT -> passes T (1)
+  return Math.random() < 0.5 ? 0 : 1; // AT -> 50% A, 50% T
 }
 
 function computeMendelianProbs(fatherCls, motherCls) {
@@ -23,11 +33,11 @@ function computeMendelianProbs(fatherCls, motherCls) {
   return outcomes.map(o => o / total);
 }
 
-function randomChild(probs) {
-  const r = Math.random();
-  if (r < probs[0]) return 0;
-  if (r < probs[0] + probs[1]) return 1;
-  return 2;
+function generateInSilicoChild(fatherCls, motherCls) {
+  // Child class = Father allele (0 or 1) + Mother allele (0 or 1)
+  const fAllele = inSilicoTransmission(fatherCls);
+  const mAllele = inSilicoTransmission(motherCls);
+  return fAllele + mAllele;
 }
 
 export function renderSimulator(root) {
@@ -40,7 +50,7 @@ export function renderSimulator(root) {
     const father = getGenotype(fatherA1, fatherA2);
     const mother = getGenotype(motherA1, motherA2);
     const probs = computeMendelianProbs(father.cls, mother.cls);
-    const childCls = randomChild(probs);
+    const childCls = generateInSilicoChild(father.cls, mother.cls);
     const childLabels = ['A/A', 'A/T', 'T/T'];
     const childLabel = childLabels[childCls];
 
@@ -49,7 +59,16 @@ export function renderSimulator(root) {
     document.getElementById('sim-mother-alleles').textContent = mother.label;
     document.getElementById('sim-mother-alleles').className = 'geno-alleles mother-allele';
     document.getElementById('sim-child-alleles').textContent = childLabel;
-    document.getElementById('sim-child-alleles').className = 'geno-alleles child-allele';
+    
+    // Quick flash animation
+    const childEl = document.getElementById('sim-child-alleles');
+    childEl.style.transform = 'scale(1.2)';
+    childEl.style.color = 'var(--accent-purple)';
+    setTimeout(() => {
+      childEl.style.transform = 'scale(1)';
+      childEl.className = 'geno-alleles child-allele';
+    }, 200);
+
     document.getElementById('sim-father-class').textContent = `Class ${father.cls}`;
     document.getElementById('sim-mother-class').textContent = `Class ${mother.cls}`;
     document.getElementById('sim-child-class').textContent = `Class ${childCls}`;
@@ -95,8 +114,13 @@ export function renderSimulator(root) {
             </div>
           </div>
           <div style="display:flex; gap:10px;">
-            <button class="btn btn-primary" id="sim-generate">Generate Offspring</button>
+            <button class="btn btn-primary" id="sim-generate">Generate In-Silico Child</button>
             <button class="btn btn-secondary" id="sim-save">Save Scenario</button>
+          </div>
+          <div style="margin-top:16px;">
+            <button class="btn btn-secondary" id="sim-test-forward" style="width:100%; justify-content:center;">
+              ▷ Use this Trio in Model Testing
+            </button>
           </div>
         </div>
 
@@ -187,6 +211,16 @@ export function renderSimulator(root) {
         <td>${result.probs.map(p => (p * 100).toFixed(0) + '%').join(' / ')}</td>
       </tr>
     `;
+  });
+
+  document.getElementById('sim-test-forward').addEventListener('click', () => {
+    const { father, mother } = renderGenotypes();
+    sessionStorage.setItem('pendingTestTrio', JSON.stringify({
+      father: father.cls,
+      mother: mother.cls
+    }));
+    // Native hash router transition
+    window.location.hash = 'testing';
   });
 
   // Initial render
