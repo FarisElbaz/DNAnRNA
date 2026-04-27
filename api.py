@@ -121,5 +121,11 @@ def predict(request: PredictionRequest):
 dist_path = os.path.join(os.path.dirname(__file__), "webapp", "dist")
 if os.path.exists(dist_path):
     app.mount("/", StaticFiles(directory=dist_path, html=True), name="static")
-else:
+
+# Mount the standalone poster directory
+poster_path = os.path.join(os.path.dirname(__file__), "poster")
+if os.path.exists(poster_path):
+    app.mount("/poster", StaticFiles(directory=poster_path, html=True), name="poster")
+
+if not os.path.exists(dist_path):
     print(f"⚠️ Warning: Frontend dist folder not found at {dist_path}. Run 'npm run build' inside webapp/")

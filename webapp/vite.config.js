@@ -11,7 +11,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        poster: resolve(__dirname, 'poster.html'),
         attribution: resolve(__dirname, 'attribution.html'),
       },
     },
