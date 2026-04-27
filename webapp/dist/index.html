@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNAnRNA — Genotype Prediction Platform</title>
+  <meta name="description" content="Deep learning platform for predicting child genotypes from parental DNA using Transformers, CNNs, and XGBoost on 1000 Genomes trio data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/main-CNrvK_fk.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="stylesheet" crossorigin href="/assets/main-6g-hOqGq.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-helix" id="mini-helix"></div>
+        <div>
+          <h1 class="brand-name">DNAnRNA</h1>
+          <p class="brand-sub">Genotype Prediction</p>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard" id="nav-dashboard">
+          <span class="nav-icon">◈</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="performance" id="nav-performance">
+          <span class="nav-icon">◆</span>
+          <span class="nav-label">Performance</span>
+        </button>
+        <button class="nav-item" data-view="simulator" id="nav-simulator">
+          <span class="nav-icon">◇</span>
+          <span class="nav-label">Simulator</span>
+        </button>
+        <button class="nav-item" data-view="testing" id="nav-testing">
+          <span class="nav-icon">▷</span>
+          <span class="nav-label">Testing</span>
+        </button>
+
+      </div>
+      <div class="sidebar-footer">
+        <p class="footer-credit">Faris Elbaz</p>
+        <p class="footer-uni">TKH Coventry</p>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="content" id="content">
+      <div id="view-root"></div>
+    </main>
+  </div>
+
+</body>
+</html>
