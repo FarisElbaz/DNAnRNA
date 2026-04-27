@@ -1,0 +1,12 @@
+node_modules
+webapp/node_modules
+webapp/dist
+.git
+.gitignore
+Dataset
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.vscode
+.idea
