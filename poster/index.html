@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Poster — Deep Mendelian Inference Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 50: '#e8eaf0', 100: '#c5c9d8', 200: '#9ea5bc', 300: '#7780a0', 400: '#59648b', 500: '#3b4876', 600: '#35416e', 700: '#2d3863', 800: '#253059', 900: '#172146', 950: '#0b1228' },
+            slate2: { 400: '#8892a8', 500: '#6b7694', 600: '#556078', 700: '#414b5e', 800: '#2e3545', 900: '#1e2330' },
+            teal: { 300: '#5de5d5', 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e' },
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* === A1 POSTER CONTAINER (594mm x 841mm, portrait) === */
+    .poster-a1 {
+      width: 841mm;
+      min-height: 594mm;
+      max-width: 100vw;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* === DNA HELIX WATERMARK (center column) === */
+    .dna-watermark {
+      position: relative;
+    }
+
+    .dna-watermark::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='240' viewBox='0 0 120 240'%3E%3Cpath d='M60 0 C90 30 90 50 60 60 C30 70 30 90 60 120 C90 150 90 170 60 180 C30 190 30 210 60 240' stroke='%2314b8a6' stroke-width='1' fill='none' opacity='0.06'/%3E%3Cpath d='M60 0 C30 30 30 50 60 60 C90 70 90 90 60 120 C30 150 30 170 60 180 C90 190 90 210 60 240' stroke='%2314b8a6' stroke-width='1' fill='none' opacity='0.06'/%3E%3Ccircle cx='60' cy='0' r='2' fill='%2314b8a6' opacity='0.08'/%3E%3Ccircle cx='60' cy='60' r='2' fill='%2314b8a6' opacity='0.08'/%3E%3Ccircle cx='60' cy='120' r='2' fill='%2314b8a6' opacity='0.08'/%3E%3Ccircle cx='60' cy='180' r='2' fill='%2314b8a6' opacity='0.08'/%3E%3Ccircle cx='60' cy='240' r='2' fill='%2314b8a6' opacity='0.08'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .dna-watermark>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Section label accent bar */
+    .section-bar {
+      border-left: 3px solid #14b8a6;
+    }
+
+    /* Image containers */
+    .poster-img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #1e2330;
+      object-fit: contain;
+    }
+
+    /* === PRINT STYLES === */
+    @media print {
+      @page {
+        size: 841mm 594mm landscape;
+        margin: 0;
+      }
+
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .poster-a1 {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    /* Responsive scaling for browser viewing */
+    @media screen and (max-width: 1200px) {
+      .poster-a1 {
+        width: 100%;
+        min-height: auto;
+        padding: 16px !important;
+      }
+
+      .poster-grid-3 {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-navy-950 font-sans text-gray-200 min-h-screen">
+
+  <!-- ============================================================ -->
+  <!-- A1 POSTER                                                     -->
+  <!-- ============================================================ -->
+  <div class="poster-a1 bg-navy-950 p-8 flex flex-col gap-5">
+
+    <!-- ========== HEADER (FULL WIDTH) ========== -->
+    <header class="bg-navy-900 border border-navy-700 rounded-xl p-6 flex items-center justify-between gap-6">
+      <!-- Left: Logo -->
+      <div class="flex-shrink-0 w-72">
+        <img src="logo.png" alt="University Logo" class="w-full h-auto object-contain rounded">
+      </div>
+
+      <!-- Center: Institution + Title -->
+      <div class="flex-1 text-center">
+        <p class="text-xs tracking-widest uppercase text-slate2-400 mb-2 font-medium">
+          The Knowledge Hub Universities in partnership with Coventry University
+        </p>
+        <h1 class="text-4xl font-black tracking-tight text-white leading-tight mb-2">
+          Deep Mendelian Inference Engine
+        </h1>
+        <p class="text-sm text-slate2-400 max-w-2xl mx-auto leading-relaxed">
+          Transformer &amp; State-Space Models for Genomic Sequence Prediction on the 1000 Genomes Project
+        </p>
+      </div>
+
+      <!-- Right: Author & Supervisor -->
+      <div class="flex-shrink-0 text-right w-44">
+        <p class="text-base font-bold text-white">Faris Elbaz</p>
+        <p class="text-xs text-slate2-400 mt-1">Student Researcher</p>
+        <div class="mt-3 pt-3 border-t border-navy-700">
+          <p class="text-xs text-slate2-500 uppercase tracking-wider font-medium">Supervisor</p>
+          <p class="text-sm text-gray-300 mt-0.5 font-semibold">Dr. Nada Gaballah, Eng. Mostafa Badr</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== 3-COLUMN GRID ========== -->
+    <div class="poster-grid-3 grid grid-cols-3 gap-5 flex-1">
+
+      <!-- ==================== LEFT COLUMN ==================== -->
+      <div class="flex flex-col gap-5">
+
+        <!-- Abstract -->
+        <section class="bg-navy-900 border border-navy-700 rounded-xl p-5">
+          <h2 class="section-bar pl-3 text-lg font-bold text-teal-400 mb-3">Abstract</h2>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            The accurate prediction of trio hereditary disease transmission presents a significant computational
+            challenge in genomics, particularly due to the ambiguity inherent in unphased DNA sequences. This report
+            proposes a multi-layered deep learning framework designed to deterministically phase offspring genomes by
+            mapping spatial LD blocks rather than relying on industry standard probabilistic classification. In addition
+            to the computational challenge, exists the problem of data scarcity, specifically the lack of high-quality
+            trio datasets, thus In Silico Meiosis using vectored Mendelian transmission probabilities were implemented
+            to generate a synthetic training cohort.
+          </p>
+          <p class="text-sm text-gray-300 leading-relaxed mt-3">
+            The report follows a progression of different predictive architectures, ranging from tabular baselines
+            (XGBoost) to advanced spatial models including 1D U-Nets, Self-Attention Transformers, and Bidirectional
+            SSM, or are more commonly known as Mamba, were examined on their capacity to resolve the complex 1+1
+            heterozygous ambiguity found in genomic datasets.
+          </p>
+          <p class="text-sm text-gray-300 leading-relaxed mt-3">
+            Finally Explainable Ai (XAI) was implemented through Integrated Gradients to provide mechanistic
+            interpretability. Attention Saliency maps were generated to prove to researchers and clinicians that the
+            resulting predictions are both mathematically and clinically sound based on the correct neighbouring LD
+            blocks, essentially changing a complex neural network (NN) into a verifiable and transparent tool for
+            genetic risk assessment.
+          </p>
+        </section>
+
+
+
+        <!-- Problem Statement -->
+        <section class="bg-navy-900 border border-navy-700 rounded-xl p-5">
+          <h2 class="section-bar pl-3 text-lg font-bold text-teal-400 mb-3">Problem Statement</h2>
+          <ul class="text-sm text-gray-300 space-y-2 list-none">
+            <li class="flex gap-2">
+              <span class="text-teal-500 mt-0.5 flex-shrink-0">▸</span>
+              <span><strong class="text-white">Accuracy & Interpretability:</strong> The challenge lies in achieving
+                accurate, generalisable, and interpretable models for genomic sequencing.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-teal-500 mt-0.5 flex-shrink-0">▸</span>
+              <span><strong class="text-white">High Dimensionality:</strong> Traditional classification models struggle
+                with the high dimensionality and the multi-label, multi-class nature of genomic data.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-teal-500 mt-0.5 flex-shrink-0">▸</span>
+              <span><strong class="text-white">Spatial LD Architecture:</strong> Standard models like XGBoost fail
+                because of their inability to capture the spatial architecture of Linkage Disequilibrium (LD)
+                blocks.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-teal-500 mt-0.5 flex-shrink-0">▸</span>
+              <span><strong class="text-white">Data Scarcity:</strong> A lack of high-quality, diverse trio datasets
+                causes training bottlenecks and over-fitting, hindering accuracy for at-risk families.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- In Silico Meiosis Logic -->
+        <section class="bg-navy-900 border border-navy-700 rounded-xl p-5">
+          <h2 class="section-bar pl-3 text-lg font-bold text-teal-400 mb-3">In Silico Meiosis Logic</h2>
+          <p class="text-sm text-gray-300 leading-relaxed mb-3">
+            To overcome training bottlenecks caused by data scarcity, <strong class="text-white">In Silico
+              Meiosis</strong> was implemented to generate synthetic data based on vectorised Mendelian transmission
+            probabilities, rather than using unpredictable GANs. This technique allows for the exponential scaling of
+            the dataset, effectively populating the minority classes (Class 2 mutations) and providing the deep learning
+            architectures with a robust, perfectly balanced training cohort.
+          </p>
+          <div class="bg-navy-950 border border-navy-700 rounded-lg p-3 mb-3">
+            <p class="text-xs text-slate2-400 font-mono leading-relaxed">
+              <span class="text-teal-400">1.</span> Select two founder haplotypes<br>
+              <span class="text-teal-400">2.</span> Sample crossover points from Poisson process<br>
+              <span class="text-teal-400">3.</span> Alternate haplotype segments at crossover boundaries<br>
+              <span class="text-teal-400">4.</span> Combine recombined haplotypes → synthetic child<br>
+              <span class="text-teal-400">5.</span> Repeat for both parents → full synthetic trio
+            </p>
+          </div>
+          <div class="rounded-lg overflow-hidden border border-navy-700">
+            <img src="InSillico.png" alt="In Silico Meiosis Diagram" class="poster-img">
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ==================== CENTER COLUMN (METHODOLOGY) ==================== -->
+      <div class="flex flex-col gap-5 dna-watermark">
+
+        <!-- System Design -->
+        <section class="bg-navy-900/90 border border-navy-700 rounded-xl p-5 backdrop-blur-sm">
+          <h2 class="section-bar pl-3 text-lg font-bold text-teal-400 mb-3">System Design</h2>
+          <p class="text-sm text-gray-300 leading-relaxed mb-4">
+            The end-to-end pipeline processes raw VCF/BED genotype files from the 1000 Genomes Project through trio
+            recovery, sliding-window feature extraction, model training, and prediction serving via a FastAPI backend
+            connected to a Vite frontend.
+          </p>
+          <div class="space-y-4">
+            <div class="rounded-lg overflow-hidden border border-navy-700">
+              <img src="SystemDesign.png" alt="System Design Overview" class="poster-img">
+            </div>
+            <div class="rounded-lg overflow-hidden border border-navy-700">
+              <img src="Sequence.jpeg" alt="System Design Detail" class="poster-img">
+            </div>
+          </div>
+          <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+            <div class="bg-navy-950 border border-navy-700 rounded-lg p-2">
+              <p class="text-xl font-black text-teal-400">542</p>
+              <p class="text-[10px] text-slate2-400 uppercase tracking-wider">Confirmed Trios</p>
+            </div>
+            <div class="bg-navy-950 border border-navy-700 rounded-lg p-2">
+              <p class="text-xl font-black text-teal-400">1024</p>
+              <p class="text-[10px] text-slate2-400 uppercase tracking-wider">SNP Window</p>
+            </div>
+            <div class="bg-navy-950 border border-navy-700 rounded-lg p-2">
+              <p class="text-xl font-black text-teal-400">1.68M</p>
+              <p class="text-[10px] text-slate2-400 uppercase tracking-wider">SNPs / Subject</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Transformer Architecture -->
+        <section class="bg-navy-900/90 border border-navy-700 rounded-xl p-5 backdrop-blur-sm">
+          <h2 class="section-bar pl-3 text-lg font-bold text-teal-400 mb-3">Transformer Architecture</h2>
+          <p class="text-sm text-gray-300 leading-relaxed mb-3">
+            The <strong class="text-white">MendelianTransformer</strong> takes two inputs—the Mother and Father 1024 SNP
+            arrays. Thanks to its Self-Attention mechanism, every single SNP can simultaneously pass its context to the
+            others, allowing the model to make deterministic, high-precision decisions based on the surrounding 1023
+            SNPs. The loss function intentionally sacrifices precision to maximize recall, reflecting the clinical
+            reality where predicting some false positives is vastly preferable to missing actual mutations.
+          </p>
+          <div class="rounded-lg overflow-hidden border border-navy-700 mb-4">
+            <img src="ModelArchTransformer.png" alt="Transformer Architecture Diagram" class="poster-img">
+          </div>
+          <div class="bg-navy-950 border border-navy-700 rounded-lg p-3">
+            <h3 class="text-xs uppercase tracking-wider text-slate2-400 font-semibold mb-2">Key Components</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="flex gap-2 items-start">
+                <span class="text-teal-500 mt-0.5">●</span>
+                <span class="text-gray-300"><strong class="text-white">Input:</strong> 2-channel tensor (Father + Mother
+                  genotypes)</span>
+              </div>
+              <div class="flex gap-2 items-start">
+                <span class="text-teal-500 mt-0.5">●</span>
+                <span class="text-gray-300"><strong class="text-white">Encoding:</strong> Positional encoding preserves
+                  physical DNA distances</span>
+              </div>
+              <div class="flex gap-2 items-start">
+                <span class="text-teal-500 mt-0.5">●</span>
+                <span class="text-gray-300"><strong class="text-white">Attention:</strong> Multi-head self-attention
+                  (4–8 heads)</span>
+              </div>
+              <div class="flex gap-2 items-start">
+                <span class="text-teal-500 mt-0.5">●</span>
+                <span class="text-gray-300"><strong class="text-white">Loss:</strong> CE + Mendelian Violation Penalty
+                  (5× weight)</span>
+              </div>
+            </div>
+          </div>
+          <!-- Mendelian Violation Loss -->
+          <div class="mt-4 bg-navy-950 border border-teal-700/40 rounded-lg p-3">
+            <h3 class="text-xs uppercase tracking-wider text-teal-400 font-semibold mb-2">Mendelian Violation Loss</h3>
+            <code class="text-[10px] text-teal-300 font-mono leading-relaxed block whitespace-pre overflow-x-auto">
+def forward(self, logits, targets, inputs):
+    base_loss = self.ce(logits, targets)
+    parent_1, parent_2 = inputs[:, 0, :], inputs[:, 1, :]
+    
+    v_22 = ((parent_1 == 2) &amp; (parent_2 == 2)) &amp; (targets != 2)
+    v_00 = ((parent_1 == 0) &amp; (parent_2 == 0)) &amp; (targets != 0)
+    v_02 = (((parent_1 == 0) &amp; (parent_2 == 2)) | 
+            ((parent_1 == 2) &amp; (parent_2 == 0))) &amp; (targets != 1)
+            
+    violations = v_22 | v_00 | v_02
+    penalty = violations.float().mean() * self.penalty
+    return base_loss + penalty
+            </code>
+          </div>
+        </section>
+
+
+
+      </div>
+
+      <!-- ==================== RIGHT COLUMN (RESULTS) ==================== -->
+      <div class="flex flex-col gap-5">
+
+        <!-- Class Distribution (Pre/Post In Silico) -->
+        <section class="bg-navy-900 border border-navy-700 rounded-xl p-5">
+          <h2 class="section-bar pl-3 text-lg font-bold text-teal-400 mb-3">Class Distribution</h2>
+          <p class="text-xs text-slate2-400 uppercase tracking-wider font-medium mb-3">Pre &amp; Post In Silico
+            Augmentation</p>
+          <div class="rounded-lg overflow-hidden border border-navy-700 mb-3">
+            <img src="PieChartForDist.png" alt="Class Distribution Pie Charts" class="poster-img">
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="bg-navy-950 border border-navy-700 rounded-lg p-2">
+              <p class="text-base font-black text-gray-200">95.1%</p>
+              <p class="text-[10px] text-slate2-400">Class 0 (Hom Ref)</p>
+            </div>
+            <div class="bg-navy-950 border border-navy-700 rounded-lg p-2">
+              <p class="text-base font-black text-teal-400">3.3%</p>
+              <p class="text-[10px] text-slate2-400">Class 1 (Het)</p>
+            </div>
+            <div class="bg-navy-950 border border-navy-700 rounded-lg p-2">
+              <p class="text-base font-black text-teal-300">1.6%</p>
+              <p class="text-[10px] text-slate2-400">Class 2 (Hom Alt)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Model Performance -->
+        <section class="bg-navy-900 border border-navy-700 rounded-xl p-5">
+          <h2 class="section-bar pl-3 text-lg font-bold text-teal-400 mb-3">Model Performance</h2>
+          <p class="text-xs text-slate2-400 uppercase tracking-wider font-medium mb-3">Macro F1 Score Comparison</p>
+          <div class="rounded-lg overflow-hidden border border-navy-700 mb-4">
+            <img src="BarChartFormodels.png" alt="Model Performance Bar Chart" class="poster-img">
+          </div>
+
+          <!-- Performance Table -->
+          <h3 class="text-xs uppercase tracking-wider text-slate2-400 font-semibold mb-2 mt-2">Best Model: Per-Class
+            Metrics</h3>
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-navy-700">
+                <th class="py-2 text-left text-slate2-400 uppercase tracking-wider font-medium text-[10px]">Class</th>
+                <th class="py-2 text-center text-slate2-400 uppercase tracking-wider font-medium text-[10px]">Precision
+                </th>
+                <th class="py-2 text-center text-slate2-400 uppercase tracking-wider font-medium text-[10px]">Recall
+                </th>
+                <th class="py-2 text-center text-slate2-400 uppercase tracking-wider font-medium text-[10px]">F1</th>
+              </tr>
+            </thead>
+            <tbody class="font-mono">
+              <tr class="border-b border-navy-800">
+                <td class="py-1.5 text-gray-300">0 (Hom Ref)</td>
+                <td class="py-1.5 text-center text-gray-400">99.8%</td>
+                <td class="py-1.5 text-center text-gray-400">98.2%</td>
+                <td class="py-1.5 text-center text-teal-400 font-bold">99.0%</td>
+              </tr>
+              <tr class="border-b border-navy-800">
+                <td class="py-1.5 text-gray-300">1 (Het)</td>
+                <td class="py-1.5 text-center text-gray-400">58.4%</td>
+                <td class="py-1.5 text-center text-gray-400">81.4%</td>
+                <td class="py-1.5 text-center text-teal-400 font-bold">68.0%</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 text-gray-300">2 (Hom Alt)</td>
+                <td class="py-1.5 text-center text-gray-400">75.2%</td>
+                <td class="py-1.5 text-center text-gray-400">88.7%</td>
+                <td class="py-1.5 text-center text-teal-400 font-bold">81.3%</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="mt-3 bg-navy-950 border border-teal-700/30 rounded-lg p-2 text-center">
+            <p class="text-sm font-bold text-white">Overall Accuracy: <span class="text-teal-400">97.4%</span></p>
+            <p class="text-[10px] text-slate2-400">179,196 windowed samples from unseen families</p>
+          </div>
+        </section>
+
+        <!-- Explainable AI (XAI) -->
+        <section class="bg-navy-900/90 border border-navy-700 rounded-xl p-5 backdrop-blur-sm">
+          <h2 class="section-bar pl-3 text-lg font-bold text-teal-400 mb-3">Explainable AI (XAI)</h2>
+          <p class="text-sm text-gray-300 leading-relaxed mb-4">
+            To provide mechanistic interpretability, <strong class="text-white">Integrated Gradients</strong> were
+            implemented. Attention Saliency maps confirm that predictions are based on correct neighbouring LD blocks
+            rather than spurious correlations, effectively transforming a complex neural network into a verifiable
+            clinical tool.
+          </p>
+          <div class="relative p-5 bg-navy-950 border border-navy-700 rounded-lg overflow-hidden">
+            <svg class="absolute top-0 left-0 w-full h-24 z-0 pointer-events-none" viewBox="0 0 1000 100"
+              preserveAspectRatio="none">
+              <path d="M500,80 Q250,-20 100,80" stroke="#2dd4bf" fill="none" stroke-width="2" opacity="0.4" />
+              <path d="M500,80 Q350,10 200,80" stroke="#2dd4bf" fill="none" stroke-width="2" opacity="0.6" />
+              <path d="M500,80 Q650,10 800,80" stroke="#2dd4bf" fill="none" stroke-width="2" opacity="0.8" />
+              <path d="M500,80 Q750,-20 900,80" stroke="#2dd4bf" fill="none" stroke-width="2" opacity="0.4" />
+            </svg>
+            <div class="flex justify-between items-center mt-12 relative z-10 px-2">
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-5 h-5 rounded-full bg-teal-400 shadow-[0_0_16px_#2dd4bf]"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+              <div class="w-3 h-3 rounded-full bg-slate2-600 shadow-sm"></div>
+            </div>
+            <p
+              class="text-[10px] text-center text-slate2-400 mt-6 uppercase tracking-wider font-semibold relative z-10">
+              Static Attention Saliency Snapshot</p>
+          </div>
+        </section>
+
+        <!-- Conclusion & Future Work -->
+        <section class="bg-navy-900 border border-navy-700 rounded-xl p-5">
+          <h2 class="section-bar pl-3 text-lg font-bold text-teal-400 mb-3">Conclusion &amp; Future Work</h2>
+
+          <h3 class="text-xs uppercase tracking-wider text-white font-semibold mb-2">Key Contributions</h3>
+          <ul class="text-sm text-gray-300 space-y-2 list-none mb-4">
+            <li class="flex gap-2">
+              <span class="text-teal-500 mt-0.5 flex-shrink-0">▸</span>
+              <span><strong class="text-white">In Silico Meiosis:</strong> Successfully engineered a novel data pipeline
+                to resolve scarcity in rare disease conditions.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-teal-500 mt-0.5 flex-shrink-0">▸</span>
+              <span><strong class="text-white">Resolving 1+1 Ambiguity:</strong> The Mendelian Transformer proved that
+                high-dimensional spatial architectures of LD blocks can accurately solve complex heterozygous
+                inheritance, outperforming traditional tabular baselines.</span>
+            </li>
+          </ul>
+
+          <h3 class="text-xs uppercase tracking-wider text-white font-semibold mb-2 mt-4 border-t border-navy-700 pt-3">
+            Future Directions</h3>
+          <ul class="text-sm text-gray-300 space-y-2 list-none">
+            <li class="flex gap-2">
+              <span class="text-teal-500 mt-0.5 flex-shrink-0">▸</span>
+              <span>Expand monogenic models to <strong class="text-white">polygenic</strong> and <strong
+                  class="text-white">mitochondrial</strong> conditions.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-teal-500 mt-0.5 flex-shrink-0">▸</span>
+              <span>Incorporate <strong class="text-white">long-read sequencing</strong> for identifying structural and
+                non-coding variations currently undetectable in exome pipelines.</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-teal-500 mt-0.5 flex-shrink-0">▸</span>
+              <span>Deploy the XAI module as a graphical exploratory tool for active clinical inquiry.</span>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+    </div><!-- /poster-grid-3 -->
+
+    <!-- ========== FOOTER ========== -->
+    <footer
+      class="bg-navy-900 border border-navy-700 rounded-xl px-6 py-3 flex items-center justify-between text-xs text-slate2-400">
+      <p><strong class="text-gray-300">Faris Elbaz</strong> · The Knowledge Hub Universities &amp; Coventry University ·
+        2026</p>
+      <p>Data: 1000 Genomes Project &nbsp;|&nbsp; Stack: PyTorch · FastAPI · Vite</p>
+    </footer>
+
+  </div><!-- /poster-a1 -->
+
+</body>
+
+</html>

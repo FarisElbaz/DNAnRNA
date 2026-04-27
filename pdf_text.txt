@@ -1,0 +1,849 @@
+The Knowledge Hub
+Universities
+Deep Mendelian Inference Engine:
+State-Space and Transformer-Based
+Linkage Disequilibrium Mapping for
+Unphased Genomic Sequences.
+Author:
+Faris El-BazStudent ID:
+CU13670511School of Computing Faris El-Baz
+1 Declaration of Originality
+Declaration of Originality
+I Declare that This project is all my own work and has not been copied in part or in whole
+from any other source except where duly acknowledged. As such, all use of previously
+published work (from books, journals, magazines, internet etc.) has been acknowledged by
+citation within the main report to an item in the References or Bibliography lists. I also agree
+that an electronic copy of this project may be stored and used for the purposes of plagiarism
+prevention and detection. Statement of copyright I acknowledge that the copyright of
+this project report, and any product developed as part of the project, belong to Coventry
+University. Support, including funding, is available to commercialize products and services
+developed by staff and students. Any revenue that is generated is split with the inventor/s
+of the product or service. For further information, please see www.coventry.ac.uk/ipr or
+contact ipr@coventry.ac.uk. Statement of ethical engagement
+I declare that a proposal for this project has been submitted to the Coventry University
+ethics monitoring website (https://ethics.coventry.ac.uk/) and that the application number
+is listed below (Note: Projects without an ethical application number will be rejected for
+marking).
+Signed: Faris ElBaz
+Date: 18/12/2025
+First Name: Faris
+Last Name: ElBaz
+Student ID number CU13670511
+Supervisor: Dr Nada Gaballah
+1School of Computing Faris El-Baz
+Contents
+1 Declaration of Originality 1
+List of Figures
+List of Tables
+Acronyms
+2 Abstract 1
+3 Introduction 1
+3.1 Problem Statement . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+3.2 Motivation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+3.3 Research Background . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+3.3.1 Research Objectives . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+3.3.2 Research Questions . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+4 Literature Review 3
+4.1 Machine Learning Architectures in Hereditary Genomics . . . . . . . . . . . 3
+4.2 Functional Validation and Structural Biology . . . . . . . . . . . . . . . . . . 4
+4.3 Clinical Methodologies: Sequencing and Trio Analysis . . . . . . . . . . . . . 4
+4.4 Mechanisms of Heredity and Risk Prediction Models . . . . . . . . . . . . . 4
+4.5 Critical Limitations and Research Gaps . . . . . . . . . . . . . . . . . . . . . 5
+4.6 Conclusion and Future Directions . . . . . . . . . . . . . . . . . . . . . . . . 6
+5 Methodology 6
+5.1 System Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+5.2 Exploratory Data Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+5.2.1 Data Curation and Feature Engineering . . . . . . . . . . . . . . . . 8
+5.2.2 Data Acquisition and processing . . . . . . . . . . . . . . . . . . . . . 8
+5.2.3 In Silico Meiosis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+5.3 Comparative Model Development . . . . . . . . . . . . . . . . . . . . . . . . 9
+5.3.1 Task 1: Genetic Classification Model (Single-Variant Predictor) . . . 9
+5.3.2 Task 2: Hereditary Trio Risk Prediction (Recurrence Risk Predictor) 9
+5.3.3 Transformer Model Architecture . . . . . . . . . . . . . . . . . . . . . 10
+5.4 Evaluation and Explainability . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+5.4.1 Performance Metrics . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+5.4.2 Explainable AI (XAI) and Safety Auditing . . . . . . . . . . . . . . . 11
+5.5 Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+5.6 Timeline . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+5.6.1 Gantt Chart . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+6 Conclusion and Discussion 13
+6.1 Discussion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13School of Computing Faris El-Baz
+6.2 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+Code and Data Availability 15
+References 17School of Computing Faris El-Baz
+List of Figures
+1 System Design Diagram showing all possible phases of the pipeline. . . . . . 7
+2 Sequence diagram detailing the flow of the architecture . . . . . . . . . . . . 7
+3 A Pie chart detailing the distribution of the dataset, before and after augmentation. 8
+4 A Diagram Showing how the In Silico Implementation works. . . . . . . . . . 9
+5 The Model architecture of the transformer . . . . . . . . . . . . . . . . . . . 10
+6 A bar chart comparing every tested model. . . . . . . . . . . . . . . . . . . . 11
+7 Project Gantt Chart detailing key milestones. . . . . . . . . . . . . . . . . . 13
+List of Tables
+1 Performance Comparison of Genomic Phasing Architectures . . . . . . . . . 12
+2 Cross-Chromosomal Generalization Performance of the Mendelian Transformer 12
+3 Declaration of Artificial Intelligence and Large Language Model (LLM) Integration 16School of Computing Faris El-Baz
+Acronyms
+AI Artificial Intelligence
+ASM Allele-Specific Methylation
+AUC-ROC Area Under the Curve - Receiver Operating Characteristic
+BMI Body Mass Index
+CADD Combined Annotation Dependent Depletion
+CNN Convolutional Neural Network
+DL Deep Learning
+DNA Deoxyribonucleic Acid
+DNN Deep Neural Network
+DNV de novo Variant
+ES Exome Sequencing
+ETRF Extra Tree/Random Forest
+GB Gradient Boosting
+GATK Genome Analysis Toolkit
+GRAF Genome-based RNA-seq Analysis Framework
+HPO Human Phenotype Ontology
+MD Molecular Dynamics
+ML Machine Learning
+Rg Radius of Gyration
+RNA Ribonucleic Acid
+SHAP SHapley Additive exPlanations
+SNP Single Nucleotide Polymorphism
+SVM Support Vector Machine
+UTR Untranslated Region
+VUS Variant of Uncertain Significance
+XAI Explainable AI (Artificial Intelligence)
+XGBoost Extreme Gradient Boosting
+LS Linkage Disequilibrium
+SSM State-Space ModelSchool of Computing Faris El-Baz
+2 Abstract
+The accurate prediction of trio hereditary disease transmission presents a significant computational
+challenge in genomics, particularly due to the ambiguity inherent in unphased DNA sequences.
+This report proposes a multi-layered deep learning framework designed to deterministically
+phase offspring genomes by mapping spatial LD blocks rather than relying on industry
+standard probabilistic classification. In addition to the computational challenge, exists the
+problem of data scarcity, specifically the lack of high-quality trio datasets, thus In Silico
+Meiosis using vectored Mendelian transmission probabilities were implemented to generate
+a synthetic training cohort.
+The report follows a progression of different predictive architectures, ranging from tabular
+baselines (XGBoost) to advanced spatial models including 1D U-Nets, Self-Attention Transformers,
+and Bidirectional SSM, or are more commonly known as Mamba, were examined on their
+capacity to resolve the complex 1+1 heterozygous ambiguity found in genomic datasets.
+Finally Explainable Ai (XAI) was implemented through Integrated Gradients to provide
+mechanistic interpretability. Attention Saliency maps were generated to prove to researchers
+and clinicians that the resulting predictions are both mathematically and clinically sound
+based on the correct neighbouring LD blocks, essentially changing a complex neural network
+(NN) into a verifiable and transparent tool for genetic risk assessment.
+3 Introduction
+The rapid expansion of bioinformatics and genomic medicine outlines the imminent need for
+sufficient computational methods to accurately identify hereditary mutations, especially trio
+hereditary mutations (Mother, Father and offspring), and predict their functional impacts
+while assessing the possible resulting disease risk. Artificial intelligence (AI) and Machine
+Learning (ML) techniques have emerged as revolutionary instruments in precision medicine,
+making use of big data to identify patterns and correlations that can be utilised in making
+prognostic and diagnostic decisions. This study aims to create an Integrated AI pipeline to
+transform complex molecular and structural data into clinically significant insights to predict
+and identify the genetic hereditary risk of transmission.
+3.1 Problem Statement
+The main problem surrounding hereditary genomic sequencing, due to several limitations,
+is to achieve an accurate, generalisable, and interpretable model. Traditional classification
+models struggle with the high dimensionality and complexity of genomic data. Moreover,
+genetic disorder prediction is multi-label multi-class in nature, meaning that the disorder
+and its particular subclasses must be classified simultaneously. As such, standard models,
+like XGBoost, fail because of their inability to capture the spatial architecture of Linkage
+Disequilibrium (LD) blocks. This is compounded by the fact that it is necessary to model
+the internal correlations and complex phenotypes that involve hereditary conditions. Due to
+the lack of high-quality and diverse datasets, these models suffer from training bottlenecks
+and over-fitting problems, hindering the accuracy for at risk families.
+1School of Computing Faris El-Baz
+3.2 Motivation
+This research is highly motivated by the urgent clinical need to provide accurate, personalised
+guidance to prospective parents regarding the risk of transmitting genetic disorders to their
+children. Current diagnostic flows suffer from severe limitations, including the struggles of
+training traditional models to make accurate predictions hindered by scarce high-quality
+datasets, leading to model over-fitting and low test validity. Therefore, this project aims
+to incorporate In Silico Meiosis and other class imbalance addressing techniques to mitigate
+data scarcity, while leveraging a series of DL and ML models to analyse and classify the high
+dimensionality and multi-class nature of genomic data.
+3.3 Research Background
+The aim of the project is to provide a simple, efficient, and accurate way for the diagnosis of
+mutations pre-conception, thereby allowing for the informed risk mitigation and personalised
+family planning necessary to prevent mutation/disease transmission.
+3.3.1 Research Objectives
+As mentioned in the problem statement, current models suffer from a lack of high-quality
+datasets, resulting in over-fitting, thus underperform in external validation settings. The
+project aims to overcome this limitation by using In Silico Meiosis to generate synthetic
+data. Using the synthetic data, the original dataset will be augmented to hold both the new
+and old data, and then will be used to train a variety of ML and DL models in order to
+find the highest performing model. Additionally, the space surrounding genomic predictions
+is also faced with another limitation, its ”Black Box” nature, where clinical researchers and
+families cannot interpret the outputs from the models. Consequently, the implementation of
+Explainable AI (XAI) will also be incorporated. This is increasingly important as, without
+good external validation for the models, families seeking an almost definitive guide when
+planning their families will not be able to trust or understand the predictions.
+3.3.2 Research Questions
+How can Transformer and State-Space Models (SSM) be used to resolve the high-
+dimensional spatial ambiguity found in unphased genomic sequences while accurately
+predicting hereditary risk?
+How can machine learning models predict the risk of recurrence and inheritance patterns
+of different types of genetic disorders in offsprings?
+How can integrative genomic data and feature extraction methods be leveraged to
+model and predict the genetic motivations underlying phenotypic variations and hereditary
+diseases?
+2School of Computing Faris El-Baz
+4 Literature Review
+The prediction of hereditary genetic mutations and risk associated with them have evolved
+significantly with the integration of deep learning methods. A synthesis of recent bioinformatics
+research demonstrates a communal transition from low level statistical methods to Deep
+Learning and Artificial Intelligence architecture, capable of analysing complex genomic data
+and patterns, discovering patterns that humans might overlook. The compiled research
+groups these advancements into 4 major thematic categories: machine learning for risk
+assessment, advanced deep learning for genomic analysis, functional consequence prediction,
+and clinical genomic diagnosis. This review summarises findings across these domains,
+while focusing on the methodologies used for trio-hereditary analysis, while highlighting
+best practices and critical gaps in the current workflow.
+4.1 Machine Learning Architectures in Hereditary Genomics
+The current cornerstones of predictive modelling for genetic disorders currently relies on
+decision tree-based ensembles, specifically XGBoost and Gradient boosting as its foundation
+[1]. These architectures achieve superior performance in managing heterogenous genomic
+and clinical data with some Gradient boosting models reporting mean cross-validation scores
+exceeding 0.99 when conducting a risk assessment for Mendelian disorder [2] [3]. For higher
+complexity classification tasks that require the prediction of both the presence and specific
+subtype of a disorder, a multi-label, multi-class problem, researchers Raza et al [4] utilised a
+Classifier Chain approach. In this approach multiple classifiers are linked sequentially. The
+benefit of this architecture is predictions from preceding models serve as input features for
+subsequent models, resulting in higher reported accuracies.
+Additionally, feature engineering techniques like Extra Tree/Random Forest (ETRF) have
+been used to combine class probabilities into feature sets increasing the capabilities during
+model training [4]. Although ERTFs have shown high performance in this domain, attempts
+at using Support Vector Machines (SVM) and Deep Neural Networks (DNN) have fallen
+short of expectations, revealing significant limitations in these models ability to capture the
+complex and multi-class nature of genomics [ ?]. Nevertheless, researchers are transitioning
+towards DL to manage mutation detection, transformer networks are currently leading the
+analysis of long-range dependencies within DNA sequences. These models are used due
+to their ability to uncover potential patterns missed by conventional models such as the
+ensemble models [6]. There has been a significant advancement in the integration of genomic
+data with proteomics, clinical imaging and histories through Multimodel Fusion Frameworks
+(MMI) . However, a hurdle faced with these models is due to their high complexity and
+low interpretability, called the ”Black Box” nature of these models, thus a concept called
+Explainable AI (XAI) was created. XAI aims to understand and explain the outputs of
+these models, making the models more interpretable. Finally, certain techniques are used
+to ensure that predictions are cemented in verifiable and clinically relevant features, these
+include Casual Tracing, Activation Patching, and Concept Alignment [7].
+3School of Computing Faris El-Baz
+4.2 Functional Validation and Structural Biology
+Beyond just the scope of detection, lies the critical need for predicting the functional
+impact of a hereditary mutation. Current methodologies integrate static AI predictions with
+dynamic biophysical validation. AI-based protein structure prediction tools, most notably
+AlphaFold, provide high accuracy 3d models that serve as templates for hypothesising
+mutational effects. However, static models often fail to capture protein conformational
+dynamics and environmental dependences as noted by Gon¸ calves et al. [8]. Consequently,
+techniques, specifically simulations like Molecular Dynamics (MD), are used to verify pathogenicity.
+These simulations perform series of tests on the stability of a protein evaluating them
+based on the metrics Root Mean Square Deviation (RMSD), Root Mean Square Fluctuation
+(RMSF), and Radius of Gyration (Rg). Furthermore, they are used to quantify the structural
+status of a variant (i.e. flexibility and stability).
+4.3 Clinical Methodologies: Sequencing and Trio Analysis
+The term ”Trio analysis” refers to the prenatal analysis of possible hereditary mutations
+that can be passed from mother and father to the offspring, by using the DNA sequences of
+both parents and the fetus. The importance of this is inherent when needing to establish
+the difference between inherited and de novo variants (DNVs) [9]. A form of sequencing
+strategies, called Exome Sequencing (ES), has been shown to accurately target protein-
+coding regions which are responsible for approximately 85% of disease causing variants [10].
+ES is now widely used, offering incremental diagnostic yield over chromosomal microarrays,
+and in cases of recurrent lethal autosomal recessive disorders, it has been shown diagnostic
+yields of 52% (for parents) [11]. However, not all researchers agree on the usage of ES over
+Whole Genome Sequencing (WGS). Conversely, there has been research done stating that
+Whole Exome Sequencing (WES) has outperformed WGS in identifying mosaic sequence
+variants, attributed to its drastically higher sequencing depth (402x for WES vs. 46.8x for
+WGS). [12] [10].
+Variant Calling Workflow Bioinformatics workflows for DNV required the application
+of consensus approaches to achieve high precision. Running sequencing data through several
+independent pipelines - GATK HaplotypeCaller, DeepTrio, and GRAF, for example-and only
+retaining those calls which overlapped can yield precision rates of up to 99.4% for researchers
+using this approach. Besides, noninvasive analysis of the fetal genome by means of maternal
+plasma DNA has also been significantly improved. In detecting DNV mutations of fetuses
+in the third-trimester pregnancy, a Positive Predictive Value of 74% and sensitivity of 85%
+were obtained [14].
+4.4 Mechanisms of Heredity and Risk Prediction Models
+The main aim of the literature surveyed is trio, parent-to-progeny, mutation transmission
+modelling. The models are based on set indices, along with biologic constraints, for offspring
+prediction. The most essential factors in risk prediction models are the proven genetic carrier
+status, as well as that of the parents. ”Mother Carrier” and ”Father Carrier” are recognised
+4School of Computing Faris El-Baz
+as having the most importance in predicting models of Mendelian disorders. The parent
+health status, as well as zygosity, is also known to have importance. Meanwhile, for non-
+genetic aspects, pedigree factors such as consanguinity, as well as familial background (first
+and second order), are highly necessary in developing reliable ML models. The models base
+offspring prediction on the rules of Mendel’s genetics. For autosomal recessive disorders, a
+25% chance of recurrence is predicted when both parents are proven carriers. For autosomal
+dominant disorders, a 50% chance is predicted when a parent is diseased. In case of a de
+novo event, a less than 1% chance is predicted. [3]
+The literature also includes research on intragenerational epigenetic effects, with multivariate
+models from linear regression analyses indicating that parental factors, namely the maternal/paternal
+age, as well as paternal Body Mass Index (BMI), are significantly linked to allele-specific
+methylation (ASM) in cord blood. MEG3, MEST, PEG3, to list a few, are considered some
+of the imprinted genes that have been identified as models because of the escape from post-
+fertilisation epigenetic reprogramming, although research indicates that the effect size of
+these parental factors lagged behind that of the genetic variation (SNP haplotype), which is
+still the dominant confounding factor in methylation signatures [15].
+4.5 Critical Limitations and Research Gaps
+Despite all the advances in the successful integration of ML models and their high performance
+scores, some ”blind spots” have been realised that affect the generalisability and safety of the
+predictive models. Within the medical practice rests a contradiction relating to inheritance
+filtering, where it is assumed that parents will be clinically unaffected if their offspring suffers
+from a mutation. Research has shown that 5% to 7.8% of overlooked instances occur as a
+result of inheritance filtering due to two biological complexities:
+Reduced Penetrants/Variable Expressivity: Parents who unknowingly possess the Autosomal
+Dominant mutation might appear asymptomatic or have mild symptoms that have not been
+diagnosed, causing their records to be filtered, removing data for a potentially damaging
+variant. Parental Mosa Variants present at low frequency within a parent (such as somatic
+mosaicism) may be deadly but are frequently removed because of traditional ”wild type”
+filters. Some models will not identify pathogenic variants at 6% mosaicism. [16] Machine
+Learning Over-fitting and Bias: Although, as previously referenced, some ML models have
+reported cross-validation scores over 0.99, this raises concerns in researchers as a potential
+indicator of over-fitting, particularly considering the miniscule scale of the clinical private
+datasets used for training (cohorts of 100 families). Additionally, current models lack
+demographic diversity, with majority of the training data being on specific populations.
+Thus, severely limiting the external validity of these models when applied to different
+demographic groups.
+Computational Barriers: Finally, the ”black box nature of deep learning remains a barrier
+for clinicians and developers alike. Clinicians require mechanistic interpretability in order to
+verify how a prediction was generated, especially when concerning lifelong offspring risk.
+Current pipelines often fall short to provide comprehend-able auditing necessary for at
+risk families planning decisions. Moreover, conventional exome pipelines have limitations
+5School of Computing Faris El-Baz
+regarding detecting non-coding variants deep in introns or UTRs, representing a blind spot
+outside the exome. [17]
+4.6 Conclusion and Future Directions
+Nowadays, genomic prediction of heredity is characterized by a high-precision sequencing
+and robust, but not always understandable, ML models. To develop the field, future studies
+should initiate measures to overcome mere measures of accuracy to clinically sound systems.
+The literature identifies the important requirements of future models. Training data should
+be designed to minimise bias and increase applicability - a wider inclusion criterion and
+increased population and genetic diversity - would be more appropriate. Increasing genomic
+attention to single-gene diseases to more complex polygenic and mitochondrial diseases needs
+a new approach; long-read sequencing can identify covert structural alterations to standard
+tools. Transparency is still paramount: models developed without in-built interpretability
+mechanisms such as causal pathway mapping cannot transform pattern recognition into
+reliable medical findings.
+There are steps that need to be taken in order to address the limitations of mosaicism, poor
+expression of traits, and biased data sets. A solution must handle growth, and be reflective
+or real world populations in order to confirm the models external validity, while maintaining
+interpretability with its output, to better grasp the concept of what features are affecting
+the predictions. The solution must also be able to navigate the gaps in the data, such as
+bypassing the inheritance filtering when parents are described as asymptomatic .
+5 Methodology
+The research uses a multi-faceted computational methodology addressing the challenges of
+data scarcity, model complexity and interpretability, and the complex nature of hereditary
+disorder prediction. The overall approach involves a detailed comparative analysis of established
+ML and DL pipelines, followed by the development of an integrated framework for accurate
+and efficient trio-based hereditary risk assessment. The methodology is structured around
+four core phases: Exploratory Data Analysis (EDA), Model Development, Framework construction,
+and Clinical validation.
+5.1 System Design
+The chart found below details every step of the proposed methodology, expanding on the
+four core phases mentioned above. It is designed as a sequential, multi-layered pipeline that
+is designed to transform the raw parental and proband data into an auditable, multi-class
+hereditary risk prediction.
+6School of Computing Faris El-Baz
+Figure 1: System Design Diagram showing all possible phases of the pipeline.
+Additionally, the below chart is a sequence diagram detailing the exact sequence of the
+architecture itself:
+Figure 2: Sequence diagram detailing the flow of the architecture
+5.2 Exploratory Data Analysis
+The most significant challenge in rare hereditary disorder research is the lack of high-
+quality, diverse genomic and clinical datasets, which leads to model over-fitting and sub-par
+external validity . To address this, a method of In Silico Meiosis will be used, that takes a
+sample of the Mothers and Fathers, and cross-mates them using following a set formula; If
+the Father has a 0: he has no mutations to give and passes a 0 with 100% possibility, if the
+Father has a 2: Both of his DNA strands have a mutation and he must pass it, he passes a
+7School of Computing Faris El-Baz
+1, if the Father has a 1: He has one healthy and one mutated strand and has a 50/50 chance
+to pass a 0 or 1. Essentially, this is a simple and effective way of squaring the dataset in size.
+In this project, the new Synthetic children and their Synthetic parents will be tested using
+the best performing model and then they will be added to the final training of the model.
+5.2.1 Data Curation and Feature Engineering
+The primary dataset will consist of anonymous genomic and clinical data from ”trios”
+(mother, father, and offspring) characterised by confirmed diagnoses of hereditary disorders.
+To ensure that the model learns strictly from the genomic spatial patterns, traditional clinical
+features, such as pedigree descriptions and phenotypic traits were excluded.
+5.2.2 Data Acquisition and processing
+The data used in this report was acquired from the 1000 Genome project, specifically from
+the 30x set, for the majority of all models, only chromosome 21 was used. Due to the high
+complexity of the dataset, it would be impossible to handle the VCF files with the hardware
+used. Thus, we implored the use of Windows Subsystem for Linux (WSL) and the PLINK
+2.0 package to export the VCF into PLINK’s binary format, .bed (biallelic genotype tables),
+.bim (SNP positional mapping), and .fam (trio pedigree relationships) files.
+Genomic Windowing: The binary .bed files were encoded into numerical arrays (0
+for Homozygous Reference, 1 for Heterozygous, and 2 for Homozygous Mutation) and
+sliced into 1024 SNP windows.
+Input Tensor: The trio relationship files (.fam) were used to construct a multi-channel
+tensor (Batch, 2 Channels, 1024 Sequence Length), where Channel 0 strictly represents
+the Paternal sequence and Channel 1 represents the Maternal sequence.
+The number genetic mutations in the dataset were extremely scarce, with both class 1 and
+2 barely occupying 2% of the total dataset.
+Figure 3: A Pie chart detailing the distribution of the dataset, before and after augmentation.
+8School of Computing Faris El-Baz
+5.2.3 In Silico Meiosis
+To overcome the training bottlenecks caused by data scarcity, as mentioned earlier, the In
+Silico Meiosis method will be used to address the lack of quality datasets. Rather than
+utilising unpredictable data augmentation methods like Generative Adversarial Networks,
+using In Silico Meiosis allows the data to be generated based on vectorised Mendelian
+transmission probabilities.
+This technique allows for the exponential scaling of the dataset, effectively populating the
+minority classes (Class 2 mutations) and providing the deep learning architectures with a
+robust, perfectly balanced training cohort.
+The new augmented dataset, combining both the synthetic and authentic samples, was to
+large to be used to train all the models completely. As such, only a sample of the synthetic
+trios was sampled and used for model training.
+Figure 4: A Diagram Showing how the In Silico Implementation works.
+5.3 Comparative Model Development
+This step focuses on establishing a baseline performance for two different prediction tasks, a
+simple genetic classification and a comprehensive hereditary trio risk prediction, by directly
+comparing ML and DL models.
+5.3.1 Task 1: Genetic Classification Model (Single-Variant Predictor)
+Models Compared: Due to their high reported performance XGBoost and Gradient
+Boosting models were used as the baseline benchmarks [1, 2, 3]. However, their
+performance was subpar due to their inability to process high spatiality in data the
+lack of receptive field to find structural relationships
+5.3.2 Task 2: Hereditary Trio Risk Prediction (Recurrence Risk Predictor)
+Local Spatial Models: After the weak performance of the XGBoost models, the
+Local Spatial models 1D U-Nets and 1D Convolutional Neural Networks (CNN) were
+9School of Computing Faris El-Baz
+developed to capture local sequence patterns. These models significantly outperformed
+the previous models essentially doubling the F1 score due to their ability to recognise
+adjacent nucleotide relationships.
+State of the art Global Architectures: The Final models used were Self-Attention
+transformers and a custom Bidirectional Mamba State-Space Model. The Transformer
+was implemented to analyse the entire 1024 SNP window simultaneously. The Mamba
+was developed due to the Transformers high quadratic computational cost, but in
+testing the Mamba performed significantly worse, and was essentially unable to grasp
+the identity of class 2 missing the prediction 100% of the time, this could be attributed
+to the custom CrossEntrophyLoss function. The Transformer performed the best out
+of all tests.
+5.3.3 Transformer Model Architecture
+Figure 5: The Model architecture of the transformer
+The transformer takes 2 inputs, the Mother and Father 1024 SNP Arrays, and thanks to its
+Self-Attention mechanism, every single 1024 SNP is able to essentially talk to, or pass on
+its information to the other SNPs, simultaneously. Essentially, it takes the context of the
+surrounding 1023 SNPs to make a deterministic, high-precision decision about the one in
+the middle. An intentional sacrifice was made when creating the loss function of the model
+that put more emphasis on the recall, rather than the precision, for class 1, with a recorded
+precision of 57% in contrast to a recall of 95%. This was done as in the medical world, it
+is better to predict some false positives (43% of the time) rather than completely missing a
+majority of the actual cases.
+10School of Computing Faris El-Baz
+5.4 Evaluation and Explainability
+The final phase focuses on validation and ensuring that the predictions are transparent and
+clinically safe.
+5.4.1 Performance Metrics
+Due to the inherent biological rarity of mutations, relying on standard accuracy is fundamentally
+and mathematically flawed, as such the models are evaluated on metrics that account for
+server class imbalances:
+Precision and Recall: For the evaluation of DNV calling accuracy, precision rates
+of 98.0-99.4% have been reported [13].
+Macro F1 Macro F1 score is the most important score for models where large class
+imbalanced are present, thus it will be used to score the overall balance between
+classification accuracy and completeness across the disorder types.
+5.4.2 Explainable AI (XAI) and Safety Auditing
+Black box interpretability remains a problem in the deep learning core, because healthcare
+professionals must have interpretability down to the level of mechanism [ ?]. XAI approach
+shall be applied with an aim of incorporating mechanism interpretability:
+Integrated Gradients: Through the use of Pytorch’s Captum, integrated gradients
+were generated to show the distribution across the SNP window, as well as Attention
+Saliency maps. These maps highlight the specific LD blocks that the model used to
+make its prediction, allowing for researchers and patients to know that the predictions
+were made on biologically sound spatial data.
+5.5 Results
+Figure 6: A bar chart comparing every tested model.
+The above chart shows the performance across every single model during testing.
+11School of Computing Faris El-Baz
+Table 1: Performance Comparison of Genomic Phasing Architectures
+Architecture Loss Macro Precision Macro Recall Macro F1-Score
+XGBoost (Baseline) N/A 59.00% 48.00% 0.5100
+1D U-Net 0.2901 69.38% 95.99% 0.8055
+Mendelian CNN 0.4292 69.75% 96.57% 0.8100
+Transformer 0.1454 85.00% 85.00% 0.8255
+Mamba SSM N/A 59.00% N/A 0.5404
+The above table details all the performance metrics and the most ”important” models that
+were developed. XGBoost performed the worst, contrary to what the fruits of the literature
+review showed; its performance was even worse on the testing set, receiving a macro F1Score
+of below 0.02. Although this was to be suspected, as the literature that showed the high
+performance of the model did the training on tabular data, whereas the data used for this
+project was of high spatial complexity. A one-dimensional U-Net and CNN were both trained
+as well, performing fairly similarly, with the 1D U-net having a lower loss score. These
+models were able to conform to the high spatial complexity of the dataset much better than
+the ensemble model, with a much higher recall of 96% as well as an F1 score of 0.8, and
+an increase of around 0.3. The Mamba SSM had similar loss, recall, and precision scores to
+the transformer, but due to its complete inability to grasp class 2, resulting in 0 across the
+board for class 2 performance metric scores, its scores tanked far below even the CNN and
+U-Net. The best performing model by far was the Transformer, which had the lowest loss
+of 0.1854 and the highest precision and F1 Score. This model performed even better after
+Hyper- Parameter tuning using Optuna, where the recall reached the level of the U-Net and
+CNN of above 95% on average, and the Macro F1-Score reached 0.85 on the training data,
+and 0.82 on the testing data
+The above results were only on the base dataset, with no data augmentation or another
+chromosome, when the In Silico Meiosis was used to increase the number of training trios by
+200, going from 433 trios to 633 trios. After retraining the model on the new data and testing
+it on chromosome 22, the results confirmed that the transformer model actually grasped the
+complexity of Mendelian inheritance.
+Table 2: Cross-Chromosomal Generalization Performance of the Mendelian Transformer
+Architecture Loss Macro Prec. Macro Rec. Macro F1
+Transformer
+(Trained & Tested on Chr 21)0.1854 85.00% 85.00% 0.8255
+Transformer
+(Tested on Chr 22)0.1412 75.67% 85.00% 0.8000
+12School of Computing Faris El-Baz
+5.6 Timeline
+The project timeline is structured to logically sequence the model development, integration,
+and validation phases.
+5.6.1 Gantt Chart
+The project phases and their planned durations are visually represented in the Gantt Chart
+(Figure 7), which outlines the specific milestones for each quarter of the project.
+Figure 7: Project Gantt Chart detailing key milestones.
+6 Conclusion and Discussion
+This section presents findings, interprets their significance, compares them with research
+questions or prior work, and highlights strengths, limitations, and future directions.
+6.1 Discussion
+The proposed framework directly addresses the most significant limiting factor in the reviewed
+literature regarding trio hereditary risk assessments and predictions encapsulating the limited
+high quality data, lack of model interpretability, and low external validation.
+Interpretation of Findings The current framework addresses the largest challenges in
+trio hereditary analysis risk assessment: the lack of high-quality training datasets, the
+13School of Computing Faris El-Baz
+inability of standard models to address the 1+1 ambiguity, and the historical black box
+surrounding deep learning interpretability.
+The findings show that transitioning from traditional models to spatial deep models yielded
+significant gains. The Transformer model achieved a peak Macro F-1 score on the training
+setof 0.8255, fundamentally outperforming the XGBoost model baseline, which crumbled
+under the spatial complexity of the sequence data. Furthermore, the framework intentionally
+used a precision-recall trade-off through a weighted loss function. Ensuring that even though
+the class might be severely under-represented, rare genetic variants were not overlooked.
+Comparison to Prior Work This work takes into consideration the techniques and
+pipelines reviewed in the literature, and uses a combination of the best performing techniques,
+along with new ones that aim to solve the limitations faced.
+Unlike many of the referenced and reviewed models trained on miniscule datasets and
+more tabular datasets, it can be concluded that Ensemble Based architectures are more
+suited for tabular data, whereas more complex architecture that can comprehend the
+spatiality of genomic sequences,like the Transformer models, significantly outperform
+other models in this regard.
+Additionally, to prove external validity, the Transformer that was only trained on
+chromosome 21, was evaluated on the completely unseen chromosome 22 data, the
+results demonstrated that the model learned the universal biological laws of Mendelian
+inheritance and LD, rather than just memorising the mutation landscape of a single
+chromosome.
+Strengths and Limitations The main strength of the proposed architecture is its
+end-to-end auditability, and its capacity to achieve global spatial awareness of the
+genome. However, a significant drawback was the lack of hardware/computational
+power, where fixed SNP window sizes were used, the overall complexity of the dataset
+itself was simplified, possibly forfeiting comprehensiveness.
+6.2 Conclusion
+This project effectively described the development of an Integrated Deep Learning and
+Multimodal Fusion solution for high-precision pathogenicity and recurrence risk prediction in
+complicated inherited diseases. The most important contributions of the proposed solution
+are as follows:
+Design of a new data pipeline that uses In Silico Meiosis to address the problem of
+data availability in rare disease conditions.
+Resolution of the 1+1 Ambiguity through the development Mendelian Transformer
+proved that high dimensional-spatial architecture of LD blocks can be captured to
+resolve complex heterozygous inheritance combinations, outperforming the XGBoost
+baselines previously mentioned which, as stated before, collapse under high spatial
+complexity.
+14School of Computing Faris El-Baz
+To address the computation expense of a Transformer (O( n2)) a bidirectional State-
+Space Model (The Mamba SSM) was created, it should be noted that in theory, it can
+outperform the transformer, and an unexpected error could have caused the model to
+perform subpar in these tests.
+The developed system provides a direct solution to the most imperative research challenges
+identified, which are translated from unclear statistical correlations to auditable clinical
+statements. Future research on the system may want to consider extending the monogenic
+models to the polygenic ones, as well as studying mitochondrial conditions, which would
+call for the incorporation of long-read sequencing for identifying non-coding and structural
+variations hitherto undetectable in the existing exome analysis pipelines. Additionally,
+further research may also want to address the application of the XAI module as a graphical
+exploratory tool, incorporating the predictions made for clinical inquiry.
+Code and Data Availability
+The complete source code for the Deep Mendelian Inference Engine, including the PyTorch
+architecture for the Mendelian Transformer, the Bidirectional Mamba-SSM, and the In Silico
+Meiosis data augmentation scripts, is open-source and publicly available.
+The repository can be accessed via GitHub at: https://github.com/FarisElbaz/DNAnRNA
+15School of Computing Faris El-Baz
+Table 3: Declaration of Artificial Intelligence and Large Language Model (LLM) Integration
+AI Platform /
+ModelApplication in Research and Development
+Gemini 3.1 Utilized for high-level conceptual mapping of genomic
+relationships and performing comparative architectural
+analysis to determine optimal deep learning models for
+sequence processing.
+NotebookLM Employed as a research synthesis tool to consolidate findings
+from extensive literature cohorts, ensuring a comprehensive
+understanding of current gaps in hereditary mutation
+detection.
+Claude Opus Leveraged for the architectural design and development of
+the system’s front-end dashboard, facilitating the creation of
+a reactive clinical interface for model inference visualisation.
+GitHub Copilot Integrated within the development environment to perform
+code refactoring, enforce naming conventions, and automate
+the generation of technical documentation, including
+NumPy-style docstrings and inline biological annotations.
+16School of Computing Faris El-Baz
+References
+[1] Shekhar Kumbhar, Monali Gulhane, K. Gavhale, Sushil Bhise, Abhijeet Nashte,
+and Shikha Gautam. AI-Driven Diagnostics for Identifying Genetic Disorders from
+Genome Sequences. In Proceedings of the 6th International Conference on Information
+Management & Machine Intelligence , pages 1–9, Jaipur RJ India, December 2024. ACM.
+[2] Medha Ramaswamy, Shreya Senthilnathan, Adithiyan Rajan Indira Saravanan, Snehal
+M, and Karthikeyan Sivashanmugam. Machine learning model to predict risk assessment
+of a child inheriting a genetic disorder, August 2024.
+[3] Medha Ramaswamy, Shreya Senthilnathan, Adithiyan Rajan Indira Saravanan, Snehal
+M., and Karthikeyan Siva. Leveraging machine learning for risk assessment and
+prediction of inheriting genetic disorders. Computational and Structural Biotechnology
+Reports , 2:100038, 2025.
+[4] Ali Raza, Furqan Rustam, Hafeez Ur Rehman Siddiqui, Isabel De La Torre Diez, Bego˜ na
+Garcia-Zapirain, Ernesto Lee, and Imran Ashraf. Predicting Genetic Disorder and Types
+of Disorder Using Chain Classifier Approach. Genes , 14(1):71, December 2022.
+[5] Chandrashekar Karunakaran, Vidya Niranjan, and Anagha S Setlur. Random Forest
+and XGBoost-based ensemble models for colorectal cancer exome variant classification
+and web application deployment for early prediction. Computational and Structural
+Biotechnology Reports , 2:100063, 2025.
+[6] Harshit Pubba and Subramanian Ganesan. Hereditary mutation detection and
+prediction through advanced ai and deep learning paradigms. 09 2025.
+[7] Dost Muhammad, Muhammad Salman, and Malika Bendechache. Cracking the clinical
+code: A scoping review on mechanistic interpretability in medical report generation.
+Computational and Structural Biotechnology Reports , 2:100066, 2025.
+[8] Mariane Gon¸ calves-Kulik, Luis A. Baptista, Friederike Schmid, and Miguel A. Andrade-
+Navarro. Assessing the helical stability of polyXYs at the boundaries of Intrinsically
+Disordered Regions with MD simulations, November 2024.
+[9] Helena Malmgren, Malin Kvarnung, Peter Gustafsson, Britt-Marie Anderlid, Cecilia
+Arthur, Jonas Carlsten, Karl De Geer, Emma Ehn, Giedre Grigelionien´ e, Anna
+Hammarsj¨ o, Hafdis T. Helgadottir, Maritta Hellstr¨ om-Pigg, Erik Iwarsson, Ekaterina
+Kuchinskaya, Hillevi Lindel¨ of, Maria Mannila, Daniel Nilsson, Maria Pettersson, Eva
+Rudd, Ellika Sahlin, Bianca Tesi, Emma Tham, H˚ akan Thonberg, Eini Westenius,
+Johanna Winberg, Max Winerdal, Magnus Nordenskj¨ old, Maria Johansson-Soller,
+Valtteri Wirta, Ann Nordgren, Anna Lindstrand, and Kristina Lagerstedt-Robinson.
+Diagnostic yield of 1000 trio analyses with exome and genome sequencing in a clinical
+setting. Frontiers in Genetics , Volume 16 - 2025, 2025.
+[10] Rhiannon Mellis, Kathryn Oprych, Elizabeth Scotchman, Melissa Hill, and Lyn S
+Chitty. Diagnostic yield of exome sequencing for prenatal diagnosis of fetal structural
+17School of Computing Faris El-Baz
+anomalies: A systematic review and meta-analysis. Prenatal diagnosis , 42(6):662–685,
+May 2022.
+[11] Kelly L Stals, Eamonn Wakeling, Julian Baptista, Rebecca Caswell, Alan Parrish,
+Jemma Rankin, Charlotte Tysoe, Gail Jones, Anne C Gunning, Helena Lango Allen,
+Louise Bradley, Alison F Brady, Helen Carley, Jamie Carmichael, Beverley Castle,
+Danelle Cilliers, Helen Cox, Charu Deshpande, Anjali Dixit, Jennifer Eason, Fraser
+Elmslie, Amy E Fry, Alan Fryer, Mandy Holder, Trudi Homfray, Elizabeth Kivuva,
+Venessa McKay, Ruth Newbury-Ecob, Michael Parker, Ravi Savarirayan, Carole Searle,
+Nicola Shannon, Deborah Shears, Sarah Smithson, Ellena Thomas, Peter D Turnpenny,
+Victoria Varghese, Pradeep Vasudevan, Eamonn Wakeling, Emma L Baple, and Sian
+Ellard. Diagnosis of lethal or prenatal-onset autosomal recessive disorders by parental
+exome sequencing. Prenatal diagnosis , 38(1):33–43, Jan 2018.
+[12] Ieva Miceikaite, Christina Fagerberg, Charlotte Brasch-Andersen, Peter M Torring,
+Bodil S Kristiansen, Qing Hao, Lise Sperling, Mette H Ibsen, Kristin L¨ oser, Erik A
+Bendsen, Lise B Ousager, and Majken J Larsen. Comprehensive prenatal diagnostics:
+Exome versus genome sequencing. Prenatal diagnosis , 43(9):1132–1141, Aug 2023.
+[13] Mariya Shadrina, ¨Ozem Kalay, Sinem Demirkaya-Budak, Charles A LeDuc, Wendy K
+Chung, Deniz Turgut, Gungor Budak, Elif Arslan, Vladimir Semenyuk, Brandi Davis-
+Dusenbery, Christine E Seidman, H Joseph Yost, Amit Jain, and Bruce D Gelb.
+Efficient identification of de novo mutations in family trios: a consensus-based informatic
+approach. Life science alliance , 8(6):e202403039, Jun 2025.
+[14] K. C. Allen Chan, Peiyong Jiang, Kun Sun, Yvonne K. Y. Cheng, Yu K. Tong, Suk Hang
+Cheng, Ada I. C. Wong, Irena Hudecova, Tak Y. Leung, Rossa W. K. Chiu, and Yuk
+Ming Dennis Lo. Second generation noninvasive fetal genome analysis reveals de novo
+mutations, single-base parental inheritance, and preferred dna ends. Proceedings of the
+National Academy of Sciences , 113(50):E8159–E8168, 2016.
+[15] Mohannad N. Khandakji and Borbala Mifsud. Gene-specific machine learning model
+to predict the pathogenicity of BRCA2 variants. Frontiers in Genetics , 13:982930,
+September 2022.
+[16] Natalie J. Chandler, Elizabeth Scotchman, Rhiannon Mellis, Vijaya Ramachandran,
+Rowenna Roberts, and Lyn S. Chitty. Lessons learnt from prenatal exome sequencing.
+Prenatal Diagnosis , 42(7):831–844, 2022.
+[17] Jibon Kumar Paul, Mahir Azmal, Omar Faruk Talukder, Anm Shah Newaz Been Haque,
+Meghla Meem, and Ajit Ghosh. Harnessing machine learning for improved diagnosis,
+drug discovery, and patient care. Computational and Structural Biotechnology Reports ,
+2:100051, 2025.
+[18] Help on BibTeX entry types. http://nwalsh.com/tex/texhelp/bibtx-7.html .
+Accessed: 2015-03-12.
+18School of Computing Faris El-Baz
+[19] D. Zeng, H. Chen, R. Lusch, and S. H. Li. Social media analytics and intelligence. IEEE
+Intelligent Systems , 25(6):13–16, Nov 2010.
+[20] F. Y. Wang, K. M. Carley, D. Zeng, and W. Mao. Social computing: From social
+informatics to social intelligence. IEEE Intelligent Systems , 22(2):79–83, March 2007.
+[21] R Harris. Social media ecosystem mapped as a wiring diagram. Retrieved September ,
+27:2010, 2009.
+[22] Pyla Jyothi and P. Ajitha. Computerized prediction of hereditary diseases through dna
+sequence using support vector machine (svm). In 2021 5th International Conference on
+Electronics, Communication and Aerospace Technology (ICECA) , pages 953–958, 2021.
+[23] Julia Ponomarenko, Tatyana Merkulova, Galina Orlova, Oleg Fokin, Elena Gorshkov,
+and Mikhail Ponomarenko. Mining dna sequences to predict sites which mutations cause
+genetic diseases. Knowledge-Based Systems , 15(4):225–233, 2002.
+[24] Ramya Potabattula, Marcus Dittrich, Julia B¨ ock, Larissa Haertle, Tobias M¨ uller,
+Thomas Hahn, Martin Schorsch, Nady El Hajj, and Thomas Haaf. Allele-specific
+methylation of imprinted genes in fetal cord blood is influenced by cis-acting genetic
+variants and parental factors. Epigenomics , 10(10):1315–1326, Oct 2018.
+[25] Katja I. Aktan-Collan, Helena A. K¨ a¨ ari¨ ainen, Eeva M. Kolttola, Kirsi Pylv¨ an¨ ainen,
+Heikki J. J¨ arvinen, Ari H. Haukkala, and Jukka-Pekka Mecklin. Sharing genetic risk
+with next generation: mutation-positive parents’ communication with their offspring in
+Lynch Syndrome. Familial Cancer , 10(1):43–50, March 2011.
+[26] Somya Goyal. 3PcGE: 3-parent child-based genetic evolution for software defect
+prediction. Innovations in Systems and Software Engineering , 19(2):197–216, June 2023.
+[27] Yuhao Tao, Xiaoang Sun, and Fei Wang. BiGATAE: a bipartite graph attention
+auto-encoder enhancing spatial domain identification from single-slice to multi-slices.
+Briefings in Bioinformatics , 25(2):bbae045, January 2024.
+[28] Ting Huang, Hengmin Lv, Yue Wu, Xilin Hou, Jianping Tao, and Xiong You.
+A computational model for cold entrainment of the ICE1-CBF-COR pathway in
+Arabidopsis. Computational and Structural Biotechnology Reports , 2:100048, 2025.
+[29] Shixuan Zhang, Kanglong Xiao, Xinyi He, Meng Hao, Yanyun Ma, Yuxin Tian, Li Jin,
+Yi Li, Jiucun Wang, and Yi Wang. A Novel Efficient Algorithm for Common Variants
+Genotyping from Low-Coverage Sequencing Data, December 2024.
+[30] Jean-Pierre Stander, Inger Fabris-Rotelli, Theodor Loots, Alisa Phulukdaree, and
+Sajee Alummoottil. A novel methodology for modelling images using level-sets
+with application to atopic asthma fibrin networks. Computational and Structural
+Biotechnology Reports , 2:100044, 2025.
+19School of Computing Faris El-Baz
+[31] Dai-Yuan Liu, Xiao-Yan Yu, Rong Huang, Bei-Hai Tian, Yuan Quan, and Hong-
+Yu Zhang. Age prediction model construction incorporating social determinants of
+health and its applications to the aging-related disease prediction. Computational and
+Structural Biotechnology Reports , 2:100045, 2025.
+[32] Anika Tahsin, Zarin Tasnim, Muneera Chowdhury, Kangkhita Hassin, Galib Hossain
+Meraz, Kazi Farzana Aziz, and Swakkhar Shatabda. CRISPR-Embedding:
+CRISPR/Cas9 off-target activity prediction using DNA k -mer embedding.
+Computational and Structural Biotechnology Reports , 2:100043, 2025.
+[33] Dewald Schoeman, Burtram C. Fielding, and Ruben Cloete. Comparative analysis
+of human coronavirus E-peptide-PALS-1 interactions using molecular dynamic
+simulations. Computational and Structural Biotechnology Reports , 2:100056, 2025.
+[34] Martha Hincapi´ e-L´ opez, Efra´ ın Pinz´ on-Reyes, Begonya Garcia-Zapirain, and
+Y. Vladimir Pab´ on-Mart´ ınez. Comparative study of the computer-aided design of
+MYCN-specific antigene oligonucleotides. Computational and Structural Biotechnology
+Reports , 2:100030, 2025.
+[35] Seraphin B.N. Mbeket, Stany L.T. Doungmo, and Messi A. Nicolas. Computational
+insights into C–O–C-type Biflavonoids as multi-target inhibitors of ER , PR, EGFR, and
+mTOR in breast cancer therapy. Computational and Structural Biotechnology Reports ,
+2:100065, 2025.
+[36] Akanksha Singh, Ramesh Kumar Yadav, and Umesh Yadava. Computational insights
+into the structural and energetic properties of an A/C stacked three-way DNA junction.
+Computational and Structural Biotechnology Reports , 2:100055, 2025.
+[37] Myrnel A. Fortuna, Jaidriel Meg G. Cabanding, Steve S.-F. Yu, Zhi-Han Lin, Adam
+Jo J. Elatico, and Ricky B. Nellas. Computational reverse protein engineering of a lipase
+from Pseudomonas aeruginosa in n-hexane. Computational and Structural Biotechnology
+Reports , 2:100025, 2025.
+[38] Sarfaraz K. Niazi. Critical assessment of AI-based protein structure prediction:
+Fundamental challenges and future directions in drug discovery. Computational and
+Structural Biotechnology Reports , 2:100064, 2025.
+[39] Fang Wang, Jiaxin Chen, Yilong Huang, Ying Liu, Xianling Qian, Yang Li, Man Li,
+Lei Yang, Xiaoling Kui, Jing Wu, Ying Wu, Chunli Li, Jingrui Hong, and Bo He. Deep
+learning-based segmentation and quantitative analysis of lumbar paraspinal muscles and
+fat infiltration in multicenter T2-weighted MRI data. Computational and Structural
+Biotechnology Reports , 2:100020, 2025.
+[40] Vikas Gurjar, Aneha K. Rajan, Anushka Chaturvedi, Rajnarayan Tiwari, Pooja Ratre,
+and Pradyumna Kumar Mishra. Deep learning-enabled quantum imaging: Future-
+ready nanosensing technologies for preventive health interventions. Computational and
+Structural Biotechnology Reports , 2:100053, 2025.
+20School of Computing Faris El-Baz
+[41] Yuki Yasumitsu and Masahito Ohue. Generation of appropriate protein structures for
+virtual screening using AlphaFold3 predicted protein–ligand complexes, February 2025.
+[42] Shivam Saini, Nagendra R. Hegde, and Shailesh Sharma. In silico characterisation of
+bovine ephemeral fever virus alpha 1 protein, a potential viroporin; predictive modelling
+and molecular dynamic simulation. Computational and Structural Biotechnology
+Reports , 2:100050, 2025.
+[43] Soharth Hasnat, M. Nazmul Hoque, M.Murshida Mahbub, Jannatun Bari Jummah,
+Julfikar Ali, Tahsin Islam Sakif, Keith A. Crandal, and Tofazzal Islam. In-silico
+identification and characterization of effector proteins in the rice blast pathogen
+Magnaporthe oryzae. Computational and Structural Biotechnology Reports , 2:100028,
+2025.
+[44] Prem Rajak, Abhratanu Ganguly, Sukhendu Dey, and Kamalesh Sen. In silico
+targeting of pox virus proteins to repurpose triterpenes against monkeypox infection.
+Computational and Structural Biotechnology Reports , 2:100027, 2025.
+[45] Salma Loukman, Reda Ben Mrid, Najat Bouchmaa, Hicham Hboub, Rachid El Fatimy,
+and Rachid Benhida. Integrative Transcriptomic Profiling of NK Cells and Monocytes:
+Advancing Diagnostic and Therapeutic Strategies for COVID-19, October 2024.
+[46] Qingrui Li, Kapileshwor Ray Amat, and Juan Li. LLM-powered personalized glucose
+prediction in type 1 diabetes. Computational and Structural Biotechnology Reports ,
+2:100068, 2025.
+[47] Fred T.G. White, Anna Heintz-Buschart, Lemeng Dong, Harro J. Bouwmeester,
+Johan A. Westerhuis, and Age K. Smilde. MASCARA: coexpression analysis in data
+from designed experiments, March 2024.
+[48] Edwin Mwakio, Hoseah Akala, Clabe Wekesa, and Patrick Okoth. MLDockKit: A
+precision drug discovery platform for prostate cancer. Computational and Structural
+Biotechnology Reports , 2:100037, 2025.
+[49] Kehinde A. Idowu, Scott Widmann, and Esther A. Olaleye. Molecular mechanisms
+underlying enhanced ACE-2-RBD stability in SARS-CoV-2 variants: The impact of
+key SARS-CoV-2 RBD mutations. Computational and Structural Biotechnology Reports ,
+2:100067, 2025.
+[50] Meri H¨ am¨ al¨ ainen, Emmi Peltola, Olavi Yli-Harja, Antti Vehkaoja, Niku Oksala,
+Maurice Rohr, Christoph Hoog Antink, and Tomppa Pakarinen. Multimodal non-
+invasive assessment of peripheral circulation in chronic limb-threatening ischemia,
+OptiVasc Project. Computational and Structural Biotechnology Reports , 2:100032, 2025.
+[51] Roterman Irena and Konieczny Leszek. Multiple minima problem in protein folding
+solved appying multi criterial optimisation. Computational and Structural Biotechnology
+Reports , 2:100062, 2025.
+21School of Computing Faris El-Baz
+[52] Ahmad Abdullah Mahdeen, Sanjida Hossain Arpa, Md. Rakibul Hasan, Logon Barua,
+Jannatul Ferdous, and Md. Habib Ullah Masum. Next-gen vaccine design: Integrating
+proteomics and bioinformatics for japanese encephalitis. Computational and Structural
+Biotechnology Reports , 2:100049, 2025.
+[53] Mohamad Hussein Hoballa and Changiz Eslahchi. PFMI3DSC: Protein functional
+mutation identification by 3D structure comparison of protein families. Computational
+and Structural Biotechnology Reports , 2:100061, 2025.
+[54] Sarfaraz K. Niazi. Quantum mechanics paradox in protein structure prediction:
+Intrinsically linked to sequence yet independent of it. Computational and Structural
+Biotechnology Reports , 2:100039, 2025.
+[55] Feudjio Ghislain, Saha Tchinda Beaudelaire, Romain Atangana, and Tchiotsop Daniel.
+Real-time deep learning for multi-label retinal disease diagnosis with embedded system.
+Computational and Structural Biotechnology Reports , 2:100035, 2025.
+[56] Md. Habib Ullah Masum, Rehana Parvin, Syed Mohammad Lokman, Zarin Tasnim,
+Md. Mazharul Alam, and Jannatul Ferdous. Revelation of potential antiviral activity
+of Azadirachta indica against Zika virus protease: An integrated molecular docking and
+dynamic simulation approach. Computational and Structural Biotechnology Reports ,
+2:100042, 2025.
+[57] Md. Motaharul Islam and Md Shamshuzzoha. Securing Wireless Body Area Networks
+data transmission with machine learning: A cross-tier framework for anomaly detection
+and intrusion prevention. Computational and Structural Biotechnology Reports ,
+2:100031, 2025.
+[58] Hari Krishnan Padmanaban, Sneha Bheemireddy, Sandeep Kn Mulukala,
+Nageswara Rao Dunna, and Anil Kumar Pasupulati. Structural conformations
+of intrinsically disordered proteins of podocyte slit-diaphragm, March 2025.
+[59] Davide Bianchi, Simona Saporiti, Wolf Palinsky, Omar Ben Mariem, Uliano Guerrini,
+Mara Rossi, Fabio Centola, and Ivano Eberini. Structural determinants of IgG1-FcRIIIa
+interaction: A comprehensive computational study. Computational and Structural
+Biotechnology Reports , 2:100034, 2025.
+[60] Yaron Ilan. The constrained disorder principle and the law of increasing functional
+information: The elephant versus the Moeritherium. Computational and Structural
+Biotechnology Reports , 2:100040, 2025.
+[61] Walid El Kayal, Mariam Choker, and Samer Kharroubi. The potential of spectroscopy
+to effectively differentiate between various Avocado varieties holds great promise.
+Computational and Structural Biotechnology Reports , 2:100036, 2025.
+[62] Maraf Mbah Bake, Hans Merlin Tsahnang Fofack, Wafae Abdelli, Fidele Ntie-Kang,
+Gouet Bebga, Ibrahim Mbouombouo Ndassa, Daniel P. Vercauteren, Haydar A.
+Mohammad-Salim, and Jesus Vicente De Juli´ an-Ortiz. Unlocking potential natural
+22School of Computing Faris El-Baz
+products from African sources targeting overexpressed estrogen receptor alpha (ER) in
+breast cancer: in silico studies. Computational and Structural Biotechnology Reports ,
+2:100033, 2025.
+[63] David H. Mauki, Ping Li, Shuyao Lang, Yi Kong, Isaac A. Babarinde,
+Oluwarotimi Williams Samuel, Houjun Xia, and Youhai H. Chen. Unveiling
+TNFAIP8L2-related immune evasion mechanisms in colorectal cancer. Computational
+and Structural Biotechnology Reports , 2:100041, 2025.
+[64] Naima Thahsin, Khairul Islam Khan, Abu Nasor Md Rakib Sarwar,
+Mohammad Nazmus Sakib, and Mohammad Shahedur Rahman. Unveiling novel
+hyperglycosylated analog of human erythropoietin: A comprehensive computational
+exploration. Computational and Structural Biotechnology Reports , 2:100029, 2025.
+[65] Sudais Rahman, Da-Wei Huang, Mohibullah Shah, Mashal M. Almutairi, Iram Liaqat,
+Tetsuya Tanaka, Chien-Chin Chen, Sher Bahadar, and Abid Ali. Vaccinomics-
+based identification of immunodominant epitopes in the tick-borne encephalitis virus
+polyprotein for multi-epitope vaccine development. Computational and Structural
+Biotechnology Reports , 2:100047, 2025.
+[66] Caterina Miro, Annamaria Docimo, Luigi Barrea, Ludovica Verde, Simona Cernea,
+Antoan Stefan Sojat, Ljiljana V. Marina, Giovanni Docimo, Annamaria Colao, Monica
+Dentice, and Giovanna Muscogiuri. “Time” for obesity-related cancer: The role of the
+circadian rhythm in cancer pathogenesis and treatment. Seminars in Cancer Biology ,
+91:99–109, June 2023.
+[67] C Theresa Vincent. seminars in CANCER BIOLOGY.
+[68] Jun Shao, Jiechao Ma, Qin Zhang, Weimin Li, and Chengdi Wang. Predicting gene
+mutation status via artificial intelligence technologies based on multimodal integration
+(MMI) to advance precision oncology. Seminars in Cancer Biology , 91:1–15, June 2023.
+[69] Isabella Caligiuri, Canzonieri Vincenzo, Tomochiro Asano, Vinit Kumar, and Flavio
+Rizzolio. The metabolic crosstalk between PIN1 and the tumour microenvironment.
+Seminars in Cancer Biology , 91:143–157, June 2023.
+[70] Elisabeth A. Larson, Maria Dalamaga, and Faidon Magkos. The role of exercise in
+obesity-related cancers: Current evidence and biological mechanisms. Seminars in
+Cancer Biology , 91:16–26, June 2023.
+23

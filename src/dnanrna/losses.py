@@ -18,11 +18,6 @@ class MendelianLoss(nn.Module):
         parent_2 = inputs[:, 1, :]  # (Batch, Length)
 
         # 3. Check for Mendelian violations across all SNPs
-        # Shapes are now (Batch, Length) & (Batch, Length), which matches perfectly
-        
-        # Violation 1: Parents (1,1) [Hetero x Hetero] cannot have (None)
-        # Actually (1,1) can have anything, but (2,2) cannot have 0.
-        # Let's use the standard Mendelian logic for all SNPs:
         
         # (2,2) [HomoMut x HomoMut] -> Child MUST be 2. If 0 or 1, it's a violation.
         v_22_bad = ((parent_1 == 2) & (parent_2 == 2)) & (targets != 2)
@@ -36,7 +31,6 @@ class MendelianLoss(nn.Module):
         # Combine violations
         violations = v_22_bad | v_00_bad | v_02_bad
         
-        penalty = violations.float().mean() * self.penalty_weight
+        penalty = violations.float().mean() * self.penalty
         
         return base_loss + penalty
-

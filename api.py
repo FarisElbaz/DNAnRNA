@@ -3,6 +3,7 @@ os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import torch
 import pickle
@@ -115,3 +116,10 @@ def predict(request: PredictionRequest):
         "predicted_class": int(probs.argmax()),
         "device": str(device)
     }
+
+# Mount the static Vite frontend (must be done after defining API endpoints)
+dist_path = os.path.join(os.path.dirname(__file__), "webapp", "dist")
+if os.path.exists(dist_path):
+    app.mount("/", StaticFiles(directory=dist_path, html=True), name="static")
+else:
+    print(f"⚠️ Warning: Frontend dist folder not found at {dist_path}. Run 'npm run build' inside webapp/")
