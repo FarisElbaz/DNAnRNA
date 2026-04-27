@@ -1,10 +1,13 @@
 # Stage 1: Build the Vite frontend
-FROM node:20-slim AS build-stage
-WORKDIR /app/webapp
-# Copy package files and install dependencies separately to leverage cache
+# Using full node image to ensure all build tools are available
+FROM node:20 AS build-stage
+WORKDIR /webapp
+
+# Install dependencies
 COPY webapp/package*.json ./
 RUN npm install
-# Copy the rest of the webapp and build
+
+# Copy source and build
 COPY webapp/ ./
 RUN npm run build
 
@@ -21,12 +24,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the application code and models (context is the root directory)
-# .dockerignore will handle excluding Dataset/ and node_modules/
+# Copy the application code (excluding files in .dockerignore)
 COPY . .
 
-# Copy the built frontend from the build stage to the correct location for api.py
-COPY --from=build-stage /app/webapp/dist /app/webapp/dist
+# Copy the built frontend from the build stage to the location api.py expects
+RUN mkdir -p webapp/dist
+COPY --from=build-stage /webapp/dist ./webapp/dist
 
 # Expose Hugging Face Spaces port
 EXPOSE 7860
