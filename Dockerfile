@@ -1,18 +1,20 @@
-# Simplified Dockerfile for pre-built frontend deployment
+# Full-stack Docker image for DNAnRNA
 FROM python:3.10-slim
 WORKDIR /app
 
-# Install runtime dependencies
+# Install git and git-lfs so LFS model files are pulled at build time
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    git-lfs \
     curl \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && git lfs install
 
-# Install Python requirements
+# Install Python requirements first (cached layer)
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the application code, models, and the pre-built webapp/dist folder
-# .dockerignore now allows webapp/dist but still excludes node_modules and Dataset/
+# Copy everything (model .pkl files are LFS pointers resolved by git-lfs above)
 COPY . .
 
 # Expose Hugging Face Spaces port
