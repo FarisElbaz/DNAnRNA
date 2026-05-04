@@ -1,10 +1,18 @@
 ---
-title: DNAnRNA - Deep Mendelian Inference Engine
+title: DNAnRNA
 emoji: 🧬
-colorFrom: purple
-colorTo: indigo
+colorFrom: indigo
+colorTo: purple
 sdk: docker
+app_file: api.py
 pinned: false
+tags:
+- genomics
+- bioinformatics
+- pytorch
+- mamba
+- transformers
+short_description: Deep learning engine for Mendelian inference and genetics.
 ---
 
 # DNAnRNA: Deep Mendelian Inference Engine
