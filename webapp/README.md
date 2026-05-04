@@ -13,5 +13,5 @@ tags:
 - sequence-modeling
 - mamba
 - transformers
-short_description: A deep learning engine for Mendelian inference and genetic sequence analysis.
+short_description: Deep learning engine for Mendelian inference and genetics.
 ---
