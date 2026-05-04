@@ -8,6 +8,7 @@ const SCHEMES = {
   neon: { father: ['#A855F7','#C084FC'], mother: ['#9333EA','#7E22CE'], bond: '#D8B4FE', particle: '#E9D5FF', glow: 0.7 },
   sunset: { father: ['#ff6b6b','#ee5a24'], mother: ['#686de0','#4834d4'], bond: '#f9ca24', particle: '#ff9f43', glow: 0.5 },
   cyber: { father: ['#0abde3','#48dbfb'], mother: ['#ff9ff3','#f368e0'], bond: '#feca57', particle: '#54a0ff', glow: 0.9 },
+  poster: { father: ['#2dd4bf','#14b8a6'], mother: ['#a78bfa','#8b5cf6'], bond: '#5de5d5', particle: '#7c3aed', glow: 0.8 },
 };
 
 export class DNAAnimation {
@@ -17,7 +18,7 @@ export class DNAAnimation {
     this.running = true;
     this.time = 0;
     this.speed = 1;
-    this.scheme = 'emerald';
+    this.scheme = 'poster';
     this.particles = [];
     this.mouseX = -1;
     this.mouseY = -1;
@@ -37,7 +38,7 @@ export class DNAAnimation {
     const r = this.canvas.parentElement.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.w = r.width;
-    this.h = 420;
+    this.h = window.innerWidth < 768 ? 240 : 420;
     this.canvas.width = this.w * dpr;
     this.canvas.height = this.h * dpr;
     this.canvas.style.width = this.w + 'px';

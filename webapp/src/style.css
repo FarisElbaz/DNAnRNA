@@ -5,28 +5,28 @@
 
 /* --- Design Tokens --- */
 :root {
-  /* Light/clean editorial surfaces */
-  --bg-base: #F8FAFC;
-  --bg-surface: #FFFFFF;
-  --bg-card: #FFFFFF;
-  --bg-card-hover: #F8FAFC;
-  --bg-elevated: #FFFFFF;
-  --bg-input: #F1F5F9;
+  /* Poster Dark Theme */
+  --bg-base: #0b1228;
+  --bg-surface: #172146;
+  --bg-card: rgba(23, 33, 70, 0.6);
+  --bg-card-hover: rgba(23, 33, 70, 0.8);
+  --bg-elevated: #172146;
+  --bg-input: rgba(11, 18, 40, 0.8);
 
-  /* Zinc/Slate Palette for Typography */
-  --text-primary: #09090B;
-  --text-secondary: #18181B;
-  --text-muted: #52525B;
+  /* Typography */
+  --text-primary: #F3F4F6;
+  --text-secondary: #D1D5DB;
+  --text-muted: #9CA3AF;
   --text-inverse: #FFFFFF;
 
   /* Hero & Accent Colors */
-  --accent-purple: #A855F7; /* Deep Lavender/Purple */
-  --accent-cyan: #A855F7; /* Re-mapped old cyan to Purple to keep UI coherent quickly */
-  --accent-magenta: #9333EA;
+  --accent-purple: #8b5cf6;
+  --accent-cyan: #2dd4bf;
+  --accent-magenta: #a78bfa;
   --accent-gold: #EAB308;
   --accent-blue: #3B82F6;
   --accent-orange: #F97316;
-  --accent-green: #10B981; /* Emerald */
+  --accent-green: #10B981;
   --accent-red: #EF4444;
 
   --gradient-brand: linear-gradient(135deg, #A855F7 0%, #9333EA 50%, #7E22CE 100%);
@@ -56,7 +56,8 @@
 html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
 body {
   font-family: 'Inter', -apple-system, sans-serif;
-  background: var(--bg-base);
+  background: radial-gradient(circle at 50% -20%, #172146 0%, #0b1228 100%);
+  background-attachment: fixed;
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
@@ -753,10 +754,48 @@ input, select, textarea { font-family: inherit; }
 }
 .anim-in.visible { opacity: 1; transform: translateY(0); }
 
+/* --- Mobile Navigation --- */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: rgba(11, 18, 40, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border-subtle);
+  z-index: 1000;
+  padding: 0 8px;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+}
+
 /* --- Responsive --- */
 @media (max-width: 768px) {
   .sidebar { display: none; }
-  .content { margin-left: 0; padding: 20px 16px; }
+  .content { margin-left: 0; padding: 16px 12px 90px 12px; }
+  .mobile-nav { display: flex; }
+  .mobile-nav .nav-item {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    font-size: 0.65rem;
+    flex: 1;
+  }
+  .mobile-nav .nav-icon { font-size: 1.2rem; }
+  .mobile-nav .nav-item.active::before {
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+  }
+  .view-header h2 { font-size: 1.5rem; }
+  .card { padding: 16px; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .geno-grid { grid-template-columns: 1fr; }
   .pipeline-steps { flex-direction: column; }

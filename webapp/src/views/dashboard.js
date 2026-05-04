@@ -69,18 +69,6 @@ export function renderDashboard(root) {
       <div class="card" style="margin-bottom:24px; padding:0; overflow:hidden;">
         <div class="dna-container">
           <canvas class="dna-canvas" id="dash-dna-canvas"></canvas>
-          <div class="dna-controls">
-            <button class="btn btn-secondary" id="dna-toggle-btn" style="padding:6px 14px;">⏸ Pause</button>
-            <label>Speed</label>
-            <input type="range" id="dna-speed" min="0.2" max="3" step="0.1" value="1">
-            <label>Theme</label>
-            <select id="dna-scheme">
-              <option value="neon">Neon Glow</option>
-              <option value="sunset">Sunset</option>
-              <option value="aurora">Aurora</option>
-              <option value="cyber">Cyberpunk</option>
-            </select>
-          </div>
         </div>
       </div>
 
@@ -143,16 +131,10 @@ export function renderDashboard(root) {
     </div>
   `;
 
-  // Initialize DNA animation
+  // Initialize DNA animation (always playing, no controls)
   const canvas = document.getElementById('dash-dna-canvas');
   if (canvas) {
     const dna = new DNAAnimation(canvas);
-    document.getElementById('dna-toggle-btn').addEventListener('click', function() {
-      const running = dna.toggle();
-      this.textContent = running ? '⏸ Pause' : '▶ Play';
-    });
-    document.getElementById('dna-speed').addEventListener('input', (e) => dna.setSpeed(parseFloat(e.target.value)));
-    document.getElementById('dna-scheme').addEventListener('change', (e) => dna.setScheme(e.target.value));
   }
 
   // Pipeline step interaction
