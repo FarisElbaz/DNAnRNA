@@ -2,6 +2,18 @@
  * Testing View — Predict offspring genotypes via FastAPI + PyTorch backend
  */
 
+/**
+ * Auto-detect the correct API base URL.
+ * - On Hugging Face Spaces (or any non-localhost host), the FastAPI backend
+ *   is served from the same origin, so we use a relative URL.
+ * - In local dev we fall back to localhost:8000.
+ */
+function getApiBase() {
+  var host = window.location.hostname;
+  var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '';
+  return isLocal ? 'http://localhost:8000' : '';
+}
+
 function computeBasicMendelian(fatherGeno, motherGeno) {
   const fA = fatherGeno === 0 ? [0, 0] : fatherGeno === 1 ? [0, 1] : [1, 1];
   const mA = motherGeno === 0 ? [0, 0] : motherGeno === 1 ? [0, 1] : [1, 1];
@@ -86,7 +98,23 @@ export function renderTesting(root) {
     '          <select class="form-input" id="test-mother">' + motherOpts + '</select>',
     '        </div>',
     '      </div>',
-    '      <button class="btn btn-primary" id="test-run-single">Run Transformer Model</button>',
+    '      <div class="form-group" style="margin-bottom:16px;">',
+    '        <label class="form-label">Model</label>',
+    '        <select class="form-input" id="test-model-select">',
+    '          <option value="transformer" selected>Transformer (Retrained + Augmented) ★</option>',
+    '          <option value="transformer_optuna">Transformer (Optuna Best)</option>',
+    '          <option value="transformer_base">Transformer (Base)</option>',
+    '          <option value="transformer_fixedsplit">Transformer (Fixed Split)</option>',
+    '          <option value="ssm_parity">SSM — Parity (8192 SNPs)</option>',
+    '          <option value="ssm_demo">SSM — Demo (8192 SNPs)</option>',
+    '          <option value="cnn">MendelianCNN</option>',
+    '          <option value="unet">MendelianUNet</option>',
+    '          <option value="xgboost_1">XGBoost Model 1</option>',
+    '          <option value="xgboost_2">XGBoost Model 2</option>',
+    '          <option value="xgboost_3">XGBoost Model 3</option>',
+    '        </select>',
+    '      </div>',
+    '      <button class="btn btn-primary" id="test-run-single">▶ Run Inference</button>',
     '      <div id="test-single-result" style="margin-top:16px;"></div>',
     '    </div>',
     '    <div class="card">',
@@ -102,47 +130,66 @@ export function renderTesting(root) {
     '    </div>',
     '  </div>',
     '  <div class="placeholder-box" style="margin-top:24px; text-align:left; padding:24px; border-color:var(--accent-purple);">',
-    '    <h3 style="margin-bottom:12px; font-size:1.05rem;">ML Model Backend</h3>',
+    '    <h3 style="margin-bottom:12px; font-size:1.05rem;">ML Model Backend Status</h3>',
     '    <div class="placeholder-desc" style="margin:0; margin-bottom:16px;">',
-    '      Configure the API endpoint to your deep learning PyTorch backend (FastAPI).',
-    '      If the model is unreachable, predictions will fall back to in-browser logic.',
+    '      The backend auto-detects the host. On HF Spaces requests go to the same origin. On localhost it uses port 8000. If unreachable, predictions fall back to in-browser Mendelian logic.',
     '    </div>',
-    '    <div class="form-group" style="max-width:400px;">',
-    '      <label class="form-label">FastAPI Endpoint</label>',
-    '      <input class="form-input" type="text" id="api-endpoint" value="http://localhost:8000/predict">',
-    '    </div>',
+    '    <div id="backend-status" style="font-size:0.8rem; color:var(--text-muted);">Checking backend…</div>',
     '  </div>',
     '</div>',
   ].join('\n');
+
+  // ──────── Health-check on load ────────
+  (async function checkBackend() {
+    var statusEl = document.getElementById('backend-status');
+    if (!statusEl) return;
+    try {
+      var r = await fetch(getApiBase() + '/health', { signal: AbortSignal.timeout(4000) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var data = await r.json();
+      var loaded = Object.entries(data.models).filter(function(e) { return e[1]; }).length;
+      var total  = Object.keys(data.models).length;
+      statusEl.innerHTML = '<span style="color:var(--accent-green);">✅ Backend online</span> — ' +
+        loaded + '/' + total + ' models loaded &nbsp;|&nbsp; device: <code>' + data.device + '</code>';
+    } catch(e) {
+      statusEl.innerHTML = '<span style="color:var(--accent-red);">⚠️ Backend unreachable</span> — ' +
+        'predictions will use in-browser fallback logic. (' + e.message + ')';
+    }
+  })();
 
   // ──────── Single SNP Prediction ────────
   document.getElementById('test-run-single').addEventListener('click', async function() {
     var f = parseInt(document.getElementById('test-father').value);
     var m = parseInt(document.getElementById('test-mother').value);
-    var apiEndpoint = document.getElementById('api-endpoint').value;
+    var modelKey = document.getElementById('test-model-select').value;
+    var apiEndpoint = getApiBase() + '/predict';
     var resDiv = document.getElementById('test-single-result');
     var labels = ['A/A (Hom Ref)', 'A/T (Het)', 'T/T (Hom Alt)'];
 
-    resDiv.innerHTML = '<div style="padding:20px; text-align:center; color:var(--accent-purple);"><div style="font-size:1.5rem; margin-bottom:8px;">⚙️</div>Connecting to API...</div>';
+    resDiv.innerHTML = '<div style="padding:20px; text-align:center; color:var(--accent-purple);"><div style="font-size:1.5rem; margin-bottom:8px;">⚙️</div>Running inference via ' + modelKey + '…</div>';
 
     try {
       var response = await fetch(apiEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ father: f, mother: m })
+        body: JSON.stringify({ father: f, mother: m, model: modelKey })
       });
-      if (!response.ok) throw new Error('API returned ' + response.status);
+      if (!response.ok) {
+        var errData = await response.json().catch(function() { return {}; });
+        throw new Error((errData.detail || 'API returned ' + response.status));
+      }
       var data = await response.json();
       resDiv.innerHTML = renderPredictionCard(data.probabilities, data.predicted_class, labels, true);
     } catch (err) {
       console.warn('FastAPI unreachable, falling back to mock:', err.message);
-      // Fallback: mock prediction
+      // Fallback: Mendelian probability mock
       var probs = computeBasicMendelian(f, m);
       if (f === 0 && m === 0) probs = [0.998, 0.001, 0.001];
       if (f === 1 && m === 1) probs = [0.24, 0.52, 0.24];
       var predicted = probs.indexOf(Math.max.apply(null, probs));
       setTimeout(function() {
-        resDiv.innerHTML = renderPredictionCard(probs, predicted, labels, false);
+        resDiv.innerHTML = '<div style="padding:8px 0; font-size:0.75rem; color:var(--accent-orange); margin-bottom:8px;">⚠️ ' + err.message + '</div>' +
+          renderPredictionCard(probs, predicted, labels, false);
       }, 500);
     }
   });
