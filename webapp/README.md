@@ -7,3 +7,6 @@ sdk: static
 app_file: index.html
 pinned: false
 ---
+
+# DNAnRNA Platform
+Project for predicting genotypes.
