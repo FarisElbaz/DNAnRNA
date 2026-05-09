@@ -99,8 +99,8 @@ docker run -p 7860:7860 dnanrna-app
 
 ## 🎓 Credits
 - **Student:** Faris Elbaz
-- **Supervisor:** Prof. Anil Anthony Bharath
-- **Institution:** Imperial College London
+- **Supervisor:** Dr. Nada Gaballah & Eng. Mostafa Badr
+- **Institution:** Coventry University
 
 ---
-*Developed as a Final Year Project for the Department of Bioengineering.*
+*Developed as a Final Year Project for the Department of Computing.*
