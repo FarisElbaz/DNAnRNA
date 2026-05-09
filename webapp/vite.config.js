@@ -6,6 +6,10 @@ export default defineConfig({
   esbuild: {
     jsxFactory: 'React.createElement',
     jsxFragment: 'React.Fragment',
+    jsx: 'automatic',
+  },
+  optimizeDeps: {
+    include: ['three', '@react-three/fiber', '@react-three/drei'],
   },
   build: {
     rollupOptions: {
@@ -17,6 +21,5 @@ export default defineConfig({
   },
   server: {
     port: 3000,
-    open: true,
   },
 });
