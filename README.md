@@ -17,7 +17,7 @@ short_description: Deep learning engine for Mendelian inference and genetics.
 
 # DNAnRNA: Deep Mendelian Inference Engine
 
-**DNAnRNA** is a state-of-the-art deep learning framework designed to resolve complex genomic inheritance patterns and predict the functional impact of genetic variants. By leveraging spatial DNA architecture and Linkage Disequilibrium (LD) blocks, the system deterministically phases offspring genomes, outperforming traditional probabilistic models in identifying rare de novo mutations.
+**DNAnRNA** is a state-of-the-art deep learning framework designed to resolve complex genomic inheritance patterns and predict the functional impact of genetic variants. By leveraging spatial DNA architecture and Linkage Disequilibrium (LD) blocks, the system predicts offspring variant classes from parental DNA, outperforming an XGBoost baseline.
 
 ![Research Poster Preview](poster/poster.png)
 
